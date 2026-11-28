@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>قاعدة بيانات السنة — جدولان مستقلان</title>
+<title>قاعدة البيانات — ثلاثة مسارات منفصلة</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#0a1f14;color:#e8d9a3;font-family:Tajawal,system-ui,sans-serif;padding:14px}
-h1{font-size:20px;margin:0 0 6px;color:#ffffff}
+h1{font-size:20px;margin:0 0 6px;color:#fff}
 .sub{color:#9ca3af;font-size:13px;line-height:1.7;margin:0 0 12px}
 .card{background:#132a1a;border:1px solid rgba(212,175,55,.25);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{margin:0;font-size:16px;color:#fff}
 label{display:block;font-size:13px;color:#cbd5e1;margin:10px 0 4px;font-weight:700}
 input{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:#081a11;color:#fff;font-size:16px}
 input::placeholder{color:#6b7280}
@@ -32,112 +33,125 @@ th{color:#d4af37}
 .na{color:#9ca3af}
 textarea{width:100%;min-height:160px;background:#081a11;color:#e8d9a3;border:1px solid rgba(212,175,55,.25);border-radius:10px;padding:10px;font-family:monospace;font-size:12px;direction:ltr;text-align:left}
 .small{font-size:12px;color:#9ca3af;line-height:1.8}
+.tag{display:inline-block;background:rgba(212,175,55,.15);border:1px solid rgba(212,175,55,.35);color:#e8d9a3;border-radius:999px;padding:2px 10px;font-size:12px;margin-left:6px}
 </style>
 </head>
 <body>
-<h1>قاعدة بيانات السنة — جدولان مستقلان</h1>
-<p class="sub">ملف واحد فيه جدولان. كل جدول يمتلئ من جسره فقط. الهجري محفوظ مقسما. المقارنة تتم عند العرض فقط. ما لا يرجع من الخادم لا يحفظ، ويظهر فشل الجلب.</p>
+<h1>قاعدة البيانات — ثلاثة مسارات منفصلة</h1>
+<p class="sub">لا يوجد شيء اسمه «تعبئة النجومي» وحدة. ثلاثة مسارات مستقلة، كل واحد بمفتاحه. ما لا يرجع من الخادم لا يحفظ.</p>
 
 <div class="card">
+<h2>1 — الصايغ <span class="tag">رمز المدينة</span></h2>
+<p class="small">يمتلئ من المدينة والسنة كاملة. الهجري والبرج والمواقيت من الصايغ فقط.</p>
 <label for="in-code">رمز مدينة الصايغ</label>
 <input id="in-code" inputmode="numeric" placeholder="مثال: 277">
 <label for="in-name">اسم المدينة</label>
 <input id="in-name" placeholder="مثال: بنت جبيل">
 <div class="row">
-<div><label for="in-lat">خط العرض للنجومي</label><input id="in-lat" inputmode="decimal" placeholder="مثال: 33.12"></div>
-<div><label for="in-lng">خط الطول للنجومي</label><input id="in-lng" inputmode="decimal" placeholder="مثال: 35.43"></div>
+<div><label for="in-lat">خط العرض لربط المواقيت</label><input id="in-lat" inputmode="decimal" placeholder="مثال: 33.12"></div>
+<div><label for="in-lng">خط الطول لربط المواقيت</label><input id="in-lng" inputmode="decimal" placeholder="مثال: 35.43"></div>
 </div>
 <label for="in-year">السنة الميلادية</label>
 <input id="in-year" inputmode="numeric" placeholder="مثال: 2026">
-<div class="btns">
-<button id="btn-sayegh">تعبئة الصايغ</button>
-<button id="btn-nojumi">تعبئة النجومي</button>
-<button id="btn-both">تعبئة الاثنين</button>
+<div class="btns"><button id="btn-sayegh">تعبئة الصايغ</button></div>
+</div>
+
+<div class="card">
+<h2>2 — مواقيت النجومي <span class="tag">الإحداثيات فقط</span></h2>
+<p class="small">مواقيت فقط. لا هجري ولا برج في هذا المسار. المفتاح: الإحداثيات + التاريخ الميلادي.</p>
+<div class="btns"><button id="btn-prayer">تعبئة مواقيت النجومي</button></div>
+<div class="status" id="status-prayer">بانتظار التعبئة.</div>
+</div>
+
+<div class="card">
+<h2>3 — هجري اليوم لأفق النجف <span class="tag">قيمة اليوم فقط</span></h2>
+<p class="small">قيمة وحدة لليوم الحالي فقط. لا سنة كاملة، ولا إحداثيات من المستخدم. المصدر: الصفحة الرئيسية للنجومي.</p>
+<div class="btns"><button id="btn-najaf">جلب هجري اليوم لأفق النجف</button></div>
+<div class="status" id="status-najaf">بانتظار الجلب.</div>
+</div>
+
+<div class="card">
+<h2>4 — أبراج النجومي مع الهجري <span class="tag">اسم الدولة فقط</span></h2>
+<p class="small">المدخل اسم الدولة، والفارق الزمني هو توقيت عاصمتها كما يظهر في صفحة النجومي. لا إحداثيات هنا. المخرج لائحة أحداث كما رجعت، دون تمديد لأيام بلا حدث.</p>
+<label for="in-country">اسم الدولة</label>
+<input id="in-country" placeholder="مثال: إيران">
+<div class="row">
+<div><label for="in-tc">الفارق الزمني لعاصمة الدولة</label><input id="in-tc" inputmode="decimal" placeholder="مثال: 3.5 لإيران"></div>
+<div><label for="in-borj-filter">البرج</label><input id="in-borj-filter" placeholder="اتركه فارغا للجميع"></div>
+</div>
+<div class="row">
+<div><label for="in-start">تاريخ الابتداء</label><input id="in-start" placeholder="2026/11/28"></div>
+<div><label for="in-end">تاريخ الانتهاء</label><input id="in-end" placeholder="2026/12/27"></div>
+</div>
+<div class="btns"><button id="btn-borj">جلب أبراج الدولة</button></div>
+<div class="status" id="status-borj">بانتظار الجلب.</div>
+</div>
+
+<div class="card">
+<h2>الحالة العامة</h2>
+<div class="status" id="status">بانتظار التعبئة.</div>
+<div class="counts">
+<div class="count"><b id="c-sayegh">0</b><span>صف في الصايغ</span></div>
+<div class="count"><b id="c-prayer">0</b><span>صف مواقيت نجومي</span></div>
+<div class="count"><b id="c-borj">0</b><span>حدث برج نجومي</span></div>
+<div class="count"><b id="c-najaf">—</b><span>هجري اليوم للنجف</span></div>
 </div>
 <div class="btns">
 <button id="btn-compare" class="secondary">عرض المقارنتين</button>
 <button id="btn-export" class="secondary">تصدير SQL</button>
-<button id="btn-clear" class="danger">مسح الجدولين</button>
+<button id="btn-clear" class="danger">مسح الكل</button>
 </div>
-<div class="status" id="status">بانتظار التعبئة.</div>
-<div class="counts">
-<div class="count"><b id="c-sayegh">0</b><span>صف في الصايغ</span></div>
-<div class="count"><b id="c-nojumi">0</b><span>صف في النجومي</span></div>
-<div class="count"><b id="c-hijri">—</b><span>تطابق الهجري</span></div>
-<div class="count"><b id="c-borj">—</b><span>تطابق البرج</span></div>
-</div>
-<p class="small" id="sources"></p>
 </div>
 
 <div class="card">
-<h2 style="margin:0;font-size:16px;color:#fff">المقارنة الأولى: اليوم الهجري والأبراج</h2>
-<p class="small">يعرض الاختلافات أولا. التطابق يعني تطابق اليوم والشهر والسنة الهجرية كاملة، وتطابق برج النجومي مع الحقيقي أو الشائع عند الصايغ.</p>
-<div id="cmp1"></div>
+<h2>المقارنة الأولى: مواقيت الصلاة</h2>
+<p class="small">تقارن يوم بيوم على نفس الإحداثيات ونفس التاريخ الميلادي.</p>
+<div id="cmp-prayer"></div>
 </div>
 
 <div class="card">
-<h2 style="margin:0;font-size:16px;color:#fff">المقارنة الثانية: مواقيت الصلاة</h2>
-<p class="small">المقارنة تشمل المشترك فقط: الفجر والشروق والظهر والغروب والمغرب ونصف الليل. باقي الأوقات يبقى في جدول مصدره فقط.</p>
-<div id="cmp2"></div>
+<h2>المقارنة الثانية: الأبراج — حدث بحدث</h2>
+<p class="small">تقارن فقط في أيام الأحداث. يوم ما فيه حدث نجومي لا يقارن.</p>
+<div id="cmp-borj"></div>
 </div>
 
 <div class="card">
-<h2 style="margin:0;font-size:16px;color:#fff">تصدير SQL</h2>
-<p class="small">التصدير ينتج نص CREATE TABLE للجدولين مع INSERT لكل صف محفوظ. افتح الملف الناتج في أي عارض SQLite.</p>
+<h2>تصدير SQL</h2>
 <textarea id="sql-out" readonly></textarea>
 </div>
 
 <script>
 var HIJRI_MONTHS = ['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
 var KEY_S = 'taqwim_db_sayegh_days_v1';
-var KEY_N = 'taqwim_db_nojumi_days_v1';
+var KEY_P = 'taqwim_db_nojumi_prayer_v2';
+var KEY_B = 'taqwim_db_nojumi_borj_events_v2';
+var KEY_H = 'taqwim_db_najaf_hijri_today_v1';
 var SAYEGH_API = 'https://api.sayeghcalendar.com';
 var NJ_PRAYER_API = 'https://arabic.nojumi.org/api/api_prayertimes.aspx';
 var NJ_PRAYER_KEY = 'NJ5M14WSIA8PI';
-var NJ_MOON_TZ = 'https://arabic.nojumi.org/Default.aspx/TimeZoneData';
 var NJ_MOON_LIST = 'https://arabic.nojumi.org/webpages/Events.aspx/MoonInBorjs';
 var BORJ_NAMES = ['الحمل','الثور','الجوزاء','السرطان','الأسد','العذراء','الميزان','العقرب','القوس','الجدي','الدلو','الحوت'];
-var lastSources = {sayegh:'', nojumi:''};
-
 function el(id){ return document.getElementById(id); }
 function toLatin(s){
   var m = {'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9','۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9'};
   return String(s == null ? '' : s).replace(/[٠-٩۰-۹]/g, function(d){ return m[d] || d; });
 }
-function normAr(s){
-  return String(s || '').replace(/[\u064B-\u065F\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim();
-}
-function hijriMonthNumber(name){
-  var n = normAr(name);
-  for(var i=0;i<HIJRI_MONTHS.length;i++){ if(normAr(HIJRI_MONTHS[i]) === n) return i+1; }
-  return null;
-}
+function normAr(s){ return String(s || '').replace(/[\u064B-\u065F\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim(); }
+function hijriMonthNumber(name){ var n = normAr(name); for(var i=0;i<HIJRI_MONTHS.length;i++){ if(normAr(HIJRI_MONTHS[i]) === n) return i+1; } return null; }
 function escHtml(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 function escSql(s){ return String(s == null ? '' : s).replace(/'/g, "''"); }
 function pad2(n){ return String(n).padStart(2,'0'); }
-function normTime(s){
-  var t = toLatin(String(s || '').trim());
-  var m = t.match(/(\d{1,2}):(\d{2})/);
-  if(!m) return '';
-  return pad2(m[1]) + ':' + m[2];
-}
+function normTime(s){ var t = toLatin(String(s || '').trim()); var m = t.match(/(\d{1,2}):(\d{2})/); if(!m) return ''; return pad2(m[1]) + ':' + m[2]; }
 function extractGregorian(s){
   try{
     var txt = toLatin(String(s || ''));
     var all = txt.match(/(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/g) || [];
-    for(var i=0;i<all.length;i++){
-      var mm = all[i].match(/(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
-      if(mm && +mm[1] >= 1900 && +mm[1] <= 2100) return mm[1] + '/' + pad2(mm[2]) + '/' + pad2(mm[3]);
-    }
+    for(var i=0;i<all.length;i++){ var mm = all[i].match(/(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/); if(mm && +mm[1] >= 1900 && +mm[1] <= 2100) return mm[1] + '/' + pad2(mm[2]) + '/' + pad2(mm[3]); }
     var m2 = txt.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
     if(m2 && +m2[3] >= 1900 && +m2[3] <= 2100) return m2[3] + '/' + pad2(m2[2]) + '/' + pad2(m2[1]);
     var months = {'كانون الثاني':1,'شباط':2,'آذار':3,'نيسان':4,'أيار':5,'حزيران':6,'تموز':7,'آب':8,'أيلول':9,'تشرين الأول':10,'تشرين الثاني':11,'كانون الأول':12,'يناير':1,'فبراير':2,'مارس':3,'أبريل':4,'مايو':5,'يونيو':6,'يوليو':7,'أغسطس':8,'سبتمبر':9,'أكتوبر':10,'نوفمبر':11,'ديسمبر':12};
     var keys = Object.keys(months);
-    for(var k=0;k<keys.length;k++){
-      var re = new RegExp('(\\d{1,2})\\s*' + keys[k].replace(/([.*+?^${}()|[\]\\])/g,'\\$1') + '\\s*(\\d{4})','i');
-      var mm2 = txt.match(re);
-      if(mm2 && +mm2[2] >= 1900 && +mm2[2] <= 2100) return mm2[2] + '/' + pad2(months[keys[k]]) + '/' + pad2(mm2[1]);
-    }
+    for(var k=0;k<keys.length;k++){ var re = new RegExp('(\\d{1,2})\\s*' + keys[k].replace(/([.*+?^${}()|[\]\\])/g,'\\$1') + '\\s*(\\d{4})','i'); var mm2 = txt.match(re); if(mm2 && +mm2[2] >= 1900 && +mm2[2] <= 2100) return mm2[2] + '/' + pad2(months[keys[k]]) + '/' + pad2(mm2[1]); }
   }catch(e){}
   return '';
 }
@@ -146,39 +160,15 @@ function parseHijriSplit(text, fallbackMonthAr, fallbackYear){
     var t = toLatin(String(text || '').replace(/\s+/g,' ').trim());
     if(!t) return null;
     var m1 = t.match(/(14\d\d)[\/\-\s]+(\d{1,2})[\/\-\s]+(\d{1,2})/);
-    if(m1){
-      var y1 = parseInt(m1[1],10), mo1 = parseInt(m1[2],10), d1 = parseInt(m1[3],10);
-      if(mo1 >= 1 && mo1 <= 12) return {day:d1, month_number:mo1, month_name:HIJRI_MONTHS[mo1-1], year:y1, full:d1 + ' ' + HIJRI_MONTHS[mo1-1] + ' ' + y1};
-    }
+    if(m1){ var y1 = parseInt(m1[1],10), mo1 = parseInt(m1[2],10), d1 = parseInt(m1[3],10); if(mo1 >= 1 && mo1 <= 12) return {day:d1, month_number:mo1, month_name:HIJRI_MONTHS[mo1-1], year:y1, full:d1 + ' ' + HIJRI_MONTHS[mo1-1] + ' ' + y1}; }
     var m2 = t.match(/(\d{1,2})[\/\-\s]+(\d{1,2})[\/\-\s]+(14\d\d)/);
-    if(m2){
-      var d2 = parseInt(m2[1],10), mo2 = parseInt(m2[2],10), y2 = parseInt(m2[3],10);
-      if(mo2 >= 1 && mo2 <= 12) return {day:d2, month_number:mo2, month_name:HIJRI_MONTHS[mo2-1], year:y2, full:d2 + ' ' + HIJRI_MONTHS[mo2-1] + ' ' + y2};
-    }
+    if(m2){ var d2 = parseInt(m2[1],10), mo2 = parseInt(m2[2],10), y2 = parseInt(m2[3],10); if(mo2 >= 1 && mo2 <= 12) return {day:d2, month_number:mo2, month_name:HIJRI_MONTHS[mo2-1], year:y2, full:d2 + ' ' + HIJRI_MONTHS[mo2-1] + ' ' + y2}; }
     var monthPat = HIJRI_MONTHS.join('|');
     var m3 = t.match(new RegExp('(\\d{1,2})\\s+(' + monthPat + ')\\s+(14\\d\\d)'));
-    if(m3){
-      var d3 = parseInt(m3[1],10), mn3 = hijriMonthNumber(m3[2]), y3 = parseInt(m3[3],10);
-      if(mn3) return {day:d3, month_number:mn3, month_name:HIJRI_MONTHS[mn3-1], year:y3, full:d3 + ' ' + HIJRI_MONTHS[mn3-1] + ' ' + y3};
-    }
+    if(m3){ var d3 = parseInt(m3[1],10), mn3 = hijriMonthNumber(m3[2]), y3 = parseInt(m3[3],10); if(mn3) return {day:d3, month_number:mn3, month_name:HIJRI_MONTHS[mn3-1], year:y3, full:d3 + ' ' + HIJRI_MONTHS[mn3-1] + ' ' + y3}; }
     var m4 = t.match(new RegExp('(\\d{1,2})\\s+(' + monthPat + ')'));
-    if(m4){
-      var d4 = parseInt(m4[1],10), mn4 = hijriMonthNumber(m4[2]);
-      var y4 = fallbackYear ? parseInt(toLatin(String(fallbackYear)).match(/14\d\d/) ? toLatin(String(fallbackYear)).match(/14\d\d/)[0] : fallbackYear, 10) : null;
-      if(mn4) return {day:d4, month_number:mn4, month_name:HIJRI_MONTHS[mn4-1], year:y4, full: y4 ? (d4 + ' ' + HIJRI_MONTHS[mn4-1] + ' ' + y4) : (d4 + ' ' + HIJRI_MONTHS[mn4-1])};
-    }
-    var onlyDay = t.match(/^(\d{1,2})$/);
-    if(onlyDay && fallbackMonthAr){
-      var mn5 = hijriMonthNumber(fallbackMonthAr);
-      var y5 = fallbackYear ? parseInt(String(fallbackYear).match(/14\d\d/) ? String(fallbackYear).match(/14\d\d/)[0] : fallbackYear, 10) : null;
-      if(mn5) return {day:parseInt(onlyDay[1],10), month_number:mn5, month_name:HIJRI_MONTHS[mn5-1], year:y5, full: y5 ? (onlyDay[1] + ' ' + HIJRI_MONTHS[mn5-1] + ' ' + y5) : (onlyDay[1] + ' ' + HIJRI_MONTHS[mn5-1])};
-    }
-    if(fallbackMonthAr && fallbackYear){
-      var dayNum = parseInt((t.match(/\d+/) || [''])[0],10);
-      var mn6 = hijriMonthNumber(fallbackMonthAr);
-      var y6 = parseInt(String(fallbackYear).match(/14\d\d/) ? String(fallbackYear).match(/14\d\d/)[0] : fallbackYear, 10);
-      if(!isNaN(dayNum) && mn6 && !isNaN(y6)) return {day:dayNum, month_number:mn6, month_name:HIJRI_MONTHS[mn6-1], year:y6, full:dayNum + ' ' + HIJRI_MONTHS[mn6-1] + ' ' + y6};
-    }
+    if(m4){ var d4 = parseInt(m4[1],10), mn4 = hijriMonthNumber(m4[2]); var y4 = null; if(fallbackYear){ var ym = String(fallbackYear).match(/14\d\d/); if(ym) y4 = parseInt(ym[0],10); } if(mn4) return {day:d4, month_number:mn4, month_name:HIJRI_MONTHS[mn4-1], year:y4, full: y4 ? (d4 + ' ' + HIJRI_MONTHS[mn4-1] + ' ' + y4) : (d4 + ' ' + HIJRI_MONTHS[mn4-1])}; }
+    if(fallbackMonthAr && fallbackYear){ var dayNum = parseInt((t.match(/\d+/) || [''])[0],10); var mn6 = hijriMonthNumber(fallbackMonthAr); var ym6 = String(fallbackYear).match(/14\d\d/); var y6 = ym6 ? parseInt(ym6[0],10) : null; if(!isNaN(dayNum) && mn6 && y6) return {day:dayNum, month_number:mn6, month_name:HIJRI_MONTHS[mn6-1], year:y6, full:dayNum + ' ' + HIJRI_MONTHS[mn6-1] + ' ' + y6}; }
   }catch(e){}
   return null;
 }
@@ -186,23 +176,13 @@ function pick(obj, keys){
   if(!obj || typeof obj !== 'object') return null;
   var lower = {};
   Object.keys(obj).forEach(function(k){ lower[String(k).toLowerCase()] = obj[k]; });
-  for(var i=0;i<keys.length;i++){
-    var v = lower[String(keys[i]).toLowerCase()];
-    if(v !== undefined && v !== null && v !== '') return v;
-  }
+  for(var i=0;i<keys.length;i++){ var v = lower[String(keys[i]).toLowerCase()]; if(v !== undefined && v !== null && v !== '') return v; }
   return null;
 }
-function loadTable(key){
-  try{
-    var raw = localStorage.getItem(key);
-    if(!raw) return [];
-    var arr = JSON.parse(raw);
-    return Array.isArray(arr) ? arr : [];
-  }catch(e){ return []; }
-}
-function saveTable(key, arr){
-  try{ localStorage.setItem(key, JSON.stringify(arr)); }catch(e){}
-}
+function loadTable(key){ try{ var raw = localStorage.getItem(key); if(!raw) return []; var arr = JSON.parse(raw); return Array.isArray(arr) ? arr : []; }catch(e){ return []; } }
+function loadObj(key){ try{ var raw = localStorage.getItem(key); if(!raw) return null; return JSON.parse(raw); }catch(e){ return null; } }
+function saveTable(key, arr){ try{ localStorage.setItem(key, JSON.stringify(arr)); }catch(e){} }
+function saveObj(key, obj){ try{ localStorage.setItem(key, JSON.stringify(obj)); }catch(e){} }
 function upsertRows(oldArr, newRows, keyFn){
   var map = {};
   oldArr.forEach(function(r){ map[keyFn(r)] = r; });
@@ -220,24 +200,22 @@ function getInputs(){
 function setStatus(msg){ el('status').textContent = msg; }
 function updateCounts(){
   var s = loadTable(KEY_S);
-  var n = loadTable(KEY_N);
+  var p = loadTable(KEY_P);
+  var b = loadTable(KEY_B);
+  var h = loadObj(KEY_H);
   el('c-sayegh').textContent = String(s.length);
-  el('c-nojumi').textContent = String(n.length);
-  var src = '';
-  if(lastSources.sayegh) src += 'مصدر الصايغ: ' + lastSources.sayegh + '\n';
-  if(lastSources.nojumi) src += 'مصدر النجومي: ' + lastSources.nojumi;
-  el('sources').textContent = src;
+  el('c-prayer').textContent = String(p.length);
+  el('c-borj').textContent = String(b.length);
+  el('c-najaf').textContent = (h && h.hijri_full) ? h.hijri_full : '—';
 }
 function setBusy(disabled){
-  ['btn-sayegh','btn-nojumi','btn-both','btn-compare','btn-export','btn-clear'].forEach(function(id){ el(id).disabled = disabled; });
+  ['btn-sayegh','btn-prayer','btn-najaf','btn-borj','btn-compare','btn-export','btn-clear'].forEach(function(id){ el(id).disabled = disabled; });
 }
 async function fetchJson(url){
   try{
     if(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.CapacitorHttp){
       var r = await window.Capacitor.Plugins.CapacitorHttp.get({url:url, headers:{Accept:'application/json'}, responseType:'json'});
-      if(r && r.status >= 200 && r.status < 300 && r.data != null){
-        return (typeof r.data === 'string') ? JSON.parse(r.data) : r.data;
-      }
+      if(r && r.status >= 200 && r.status < 300 && r.data != null) return (typeof r.data === 'string') ? JSON.parse(r.data) : r.data;
       return null;
     }
   }catch(e){}
@@ -253,23 +231,13 @@ function buildHijriYearMap(calJson, gregYear){
   function walk(node, parentMonth, depth){
     if(!node || typeof node !== 'object' || depth > 8 || seen.has(node)) return;
     seen.add(node);
-    if(Array.isArray(node)){
-      node.forEach(function(x){ walk(x, parentMonth, depth+1); });
-      return;
-    }
+    if(Array.isArray(node)){ node.forEach(function(x){ walk(x, parentMonth, depth+1); }); return; }
     var myMonth = (node.month != null ? parseInt(node.month,10) : parentMonth);
     if(node.day != null && myMonth != null){
       var yCand = null;
       var cands = [node.hijriYear, node.hijriYearAr, node.hijriYearEn, node.hijriDate, node.year];
-      for(var i=0;i<cands.length;i++){
-        if(cands[i] == null) continue;
-        var m = String(cands[i]).match(/14\d\d/);
-        if(m){ yCand = parseInt(m[0],10); break; }
-      }
-      if(yCand){
-        var gd = gregYear + '/' + pad2(myMonth) + '/' + pad2(parseInt(node.day,10));
-        map[gd] = yCand;
-      }
+      for(var i=0;i<cands.length;i++){ if(cands[i] == null) continue; var m = String(cands[i]).match(/14\d\d/); if(m){ yCand = parseInt(m[0],10); break; } }
+      if(yCand){ var gd = gregYear + '/' + pad2(myMonth) + '/' + pad2(parseInt(node.day,10)); map[gd] = yCand; }
     }
     Object.keys(node).forEach(function(k){ walk(node[k], myMonth, depth+1); });
   }
@@ -280,15 +248,12 @@ async function fillSayegh(){
   var inp = getInputs();
   if(!inp.city_code || !/^\d+$/.test(inp.city_code)){ setStatus('أدخل رمز مدينة الصايغ رقما صحيحا.'); return {ok:false}; }
   if(!inp.city_name){ setStatus('أدخل اسم المدينة.'); return {ok:false}; }
-  if(!isFinite(inp.lat) || !isFinite(inp.lng)){ setStatus('أدخل خط العرض وخط الطول للنجومي، وهما يستعملان أيضا لربط المدينة نفسها.'); return {ok:false}; }
+  if(!isFinite(inp.lat) || !isFinite(inp.lng)){ setStatus('أدخل خط العرض وخط الطول لربط المواقيت.'); return {ok:false}; }
   if(!inp.greg_year || inp.greg_year < 1900 || inp.greg_year > 2100){ setStatus('أدخل السنة الميلادية بين 1900 و 2100.'); return {ok:false}; }
   setStatus('جارٍ جلب الصايغ للسنة كاملة...');
   var cityUrl = SAYEGH_API + '/city/' + inp.city_code;
   var city = await fetchJson(cityUrl);
-  if(!city || !city.months || !city.months.length){
-    setStatus('فشل جلب الصايغ: الخادم لم يرجع مدينة. لم يحفظ شيء.');
-    return {ok:false};
-  }
+  if(!city || !city.months || !city.months.length){ setStatus('فشل جلب الصايغ: الخادم لم يرجع مدينة. لم يحفظ شيء.'); return {ok:false}; }
   var calUrl = SAYEGH_API + '/hijri-calendar/' + inp.greg_year;
   var cal = await fetchJson(calUrl);
   var yearMap = cal ? buildHijriYearMap(cal, inp.greg_year) : {};
@@ -329,7 +294,6 @@ async function fillSayegh(){
   var old = loadTable(KEY_S).filter(function(r){ return !(r.city_code === inp.city_code && r.greg_year === inp.greg_year); });
   var merged = upsertRows(old, rows, function(r){ return r.city_code + '|' + r.greg_date; });
   saveTable(KEY_S, merged);
-  lastSources.sayegh = cityUrl + ' + ' + calUrl;
   updateCounts();
   setStatus('تمت تعبئة الصايغ: ' + rows.length + ' صفا. المتخطى: ' + skipped + '.');
   return {ok:true, count:rows.length};
@@ -338,10 +302,7 @@ async function nojumiPost(url, payload){
   try{
     if(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.CapacitorHttp){
       var r = await window.Capacitor.Plugins.CapacitorHttp.post({url:url, headers:{'Content-Type':'application/json; charset=utf-8'}, data:payload});
-      if(r && r.status >= 200 && r.status < 300 && r.data != null){
-        var j1 = (typeof r.data === 'string') ? JSON.parse(r.data) : r.data;
-        return {ok:true, json:j1};
-      }
+      if(r && r.status >= 200 && r.status < 300 && r.data != null){ var j1 = (typeof r.data === 'string') ? JSON.parse(r.data) : r.data; return {ok:true, json:j1}; }
       return {ok:false, json:null};
     }
   }catch(e){}
@@ -351,11 +312,6 @@ async function nojumiPost(url, payload){
     var j2 = null; try{ j2 = JSON.parse(txt2); }catch(e){ j2 = txt2; }
     return {ok:!!res.ok, json:j2};
   }catch(e){ return {ok:false, json:null}; }
-}
-function parseFormatted(f){
-  var s = String(f || '');
-  var datePart = s.substr(0,10), timePart = s.substr(11);
-  return {year:datePart.substr(0,4), month:datePart.substr(5,2), day:datePart.substr(8,2), hour:String(timePart).split(':')[0] || '', minute:String(timePart).split(':')[1] || '', second:String(timePart).split(':')[2] || ''};
 }
 function extractPrayerArray(txt){
   var j = null; try{ j = JSON.parse(txt); }catch(e){ return null; }
@@ -373,6 +329,96 @@ function extractPrayerArray(txt){
   if(j && Array.isArray(j.prayerTimes)) return j.prayerTimes;
   if(j && Array.isArray(j.result)) return j.result;
   return null;
+}
+async function fillNojumiPrayer(){
+  var inp = getInputs();
+  if(!isFinite(inp.lat) || !isFinite(inp.lng)){ el('status-prayer').textContent = 'أدخل خط العرض وخط الطول.'; return {ok:false}; }
+  if(!inp.greg_year || inp.greg_year < 1900 || inp.greg_year > 2100){ el('status-prayer').textContent = 'أدخل السنة الميلادية بين 1900 و 2100.'; return {ok:false}; }
+  el('status-prayer').textContent = 'جارٍ جلب مواقيت النجومي للسنة كاملة عبر الإحداثيات...';
+  var startStr = inp.greg_year + '/01/01';
+  var endStr = inp.greg_year + '/12/31';
+  var params = {key:NJ_PRAYER_KEY, lat:inp.lat, lng:inp.lng, startdate:String(startStr).replace(/\//g,'-'), enddate:String(endStr).replace(/\//g,'-'), lang:'ar', loc:0, ldt:1, maghreb:'3.75', fajr:'17.7'};
+  var qs = new URLSearchParams(params).toString();
+  var prayerUrl = NJ_PRAYER_API + '?' + qs;
+  var prayerTxt = '';
+  try{
+    if(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.CapacitorHttp){
+      var rC = await window.Capacitor.Plugins.CapacitorHttp.get({url:prayerUrl});
+      if(rC && rC.status >= 200 && rC.status < 300 && rC.data != null) prayerTxt = (typeof rC.data === 'string') ? rC.data : JSON.stringify(rC.data);
+    }
+  }catch(e){}
+  if(!prayerTxt){
+    try{
+      var res = await fetch(prayerUrl, {method:'GET'});
+      prayerTxt = await res.text();
+      if(!res.ok){ el('status-prayer').textContent = 'فشل جلب مواقيت النجومي: HTTP ' + res.status + '. لم يحفظ شيء.'; return {ok:false}; }
+    }catch(e){ el('status-prayer').textContent = 'فشل الاتصال بمواقيت النجومي. لم يحفظ شيء.'; return {ok:false}; }
+  }
+  var arr = extractPrayerArray(prayerTxt);
+  if(!arr || !arr.length){ el('status-prayer').textContent = 'النجومي رجع ردا بلا أوقات. لم يحفظ شيء.'; return {ok:false}; }
+  var rows = [];
+  var skipped = 0;
+  arr.forEach(function(item){
+    if(!item || typeof item !== 'object') return;
+    var dateCand = pick(item, ['date','gregorian','gregorianDate','miladi','miladiDate','dayDate','d','datetime']);
+    var gd = dateCand ? extractGregorian(String(dateCand)) : '';
+    if(!gd){ var allText = Object.keys(item).map(function(k){ return String(item[k]); }).join(' '); gd = extractGregorian(allText); }
+    if(!gd){ skipped++; return; }
+    var parts = gd.split('/');
+    var gy = parseInt(parts[0],10), gm = parseInt(parts[1],10), gday = parseInt(parts[2],10);
+    if(gy !== inp.greg_year) return;
+    rows.push({
+      city_code: inp.city_code || '', city_name: inp.city_name || '', lat: inp.lat, lng: inp.lng,
+      greg_date: gd, greg_year: gy, greg_month: gm, greg_day: gday,
+      fajr: normTime(pick(item, ['fajr','fajr_time','azan_fajr'])),
+      sunrise: normTime(pick(item, ['sunrise','sun_rise','tulou'])),
+      dhuhr: normTime(pick(item, ['dhuhr','zuhr','dhuhr_time','azan_dhuhr','azan_zuhr'])),
+      sunset: normTime(pick(item, ['sunset','ghurub','sun_set'])),
+      maghreb: normTime(pick(item, ['maghrib','maghreb','maghrib_time','azan_maghrib'])),
+      midnight: normTime(pick(item, ['midnight','nisf_allayl','half_night'])),
+      astronomicalMidnight: normTime(pick(item, ['astronomicalmidnight','astronomical_midnight','midnight_astronomical','nisf_falaki'])),
+      fetched_at: new Date().toISOString(), source: prayerUrl
+    });
+  });
+  if(!rows.length){ el('status-prayer').textContent = 'النجومي رجع أوقاتا بلا تواريخ صالحة. لم يحفظ شيء.'; return {ok:false}; }
+  var old = loadTable(KEY_P).filter(function(r){ return !(r.lat === inp.lat && r.lng === inp.lng && r.greg_year === inp.greg_year); });
+  var merged = upsertRows(old, rows, function(r){ return r.lat + '|' + r.lng + '|' + r.greg_date; });
+  saveTable(KEY_P, merged);
+  updateCounts();
+  el('status-prayer').textContent = 'تمت تعبئة مواقيت النجومي: ' + rows.length + ' صفا. متخطى بلا تاريخ: ' + skipped + '. لا هجري ولا برج في هذا المسار.';
+  return {ok:true, count:rows.length};
+}
+async function fetchNajafHijriToday(){
+  el('status-najaf').textContent = 'جارٍ جلب هجري اليوم لأفق النجف...';
+  var url = 'https://arabic.nojumi.org/';
+  var htmlTxt = '';
+  try{
+    if(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.CapacitorHttp){
+      var r = await window.Capacitor.Plugins.CapacitorHttp.get({url:url, headers:{Accept:'text/html'}, responseType:'text'});
+      if(r && r.status >= 200 && r.status < 300 && r.data != null) htmlTxt = (typeof r.data === 'string') ? r.data : JSON.stringify(r.data);
+    }
+  }catch(e){}
+  if(!htmlTxt){
+    try{
+      var res = await fetch(url);
+      htmlTxt = await res.text();
+      if(!res.ok){ el('status-najaf').textContent = 'فشل جلب هجري اليوم: HTTP ' + res.status + '. لم يحفظ شيء.'; return {ok:false}; }
+    }catch(e){ el('status-najaf').textContent = 'فشل الاتصال بالنجومي. لم يحفظ شيء.'; return {ok:false}; }
+  }
+  var text = String(htmlTxt).replace(/<script[\s\S]*?<\/script>/gi,' ').replace(/<style[\s\S]*?<\/style>/gi,' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+  var today = new Date();
+  var gregToday = today.getFullYear() + '/' + pad2(today.getMonth()+1) + '/' + pad2(today.getDate());
+  var split = parseHijriSplit(text, '', '');
+  if(!split){
+    var m = text.match(new RegExp('(\\d{1,2})\\s+(' + HIJRI_MONTHS.join('|') + ')\\s+(14\\d\\d)'));
+    if(m) split = parseHijriSplit(m[0], '', '');
+  }
+  if(!split){ el('status-najaf').textContent = 'النجومي رجع صفحة بلا هجري واضح. لم يحفظ شيء.'; return {ok:false}; }
+  var obj = {horizon:'النجف', greg_date:gregToday, hijri_day:split.day, hijri_month_number:split.month_number, hijri_month_name:split.month_name, hijri_year:split.year, hijri_full:split.full, fetched_at:new Date().toISOString(), source:url};
+  saveObj(KEY_H, obj);
+  updateCounts();
+  el('status-najaf').textContent = 'هجري اليوم لأفق النجف: ' + split.full + ' — ميلادي: ' + gregToday;
+  return {ok:true};
 }
 function borjNameOnly(s){
   try{
@@ -404,7 +450,7 @@ function parseMoonCardsWithHijri(html){
         var borj = borjNameOnly(borjRaw) || borjNameOnly(card.textContent || '');
         if(!borj) return;
         var hijriSplit = parseHijriSplit(card.textContent || '', '', '');
-        out.push({date:date, borj:borj, hijri: hijriSplit});
+        out.push({date:date, borj:borj, hijri:hijriSplit});
       });
       if(out.length > 0) return out;
     }
@@ -420,208 +466,128 @@ function parseMoonCardsWithHijri(html){
   }catch(e){}
   return out;
 }
-function borjForDate(entries, target){
-  var found = null;
-  for(var i=0;i<entries.length;i++){
-    if(entries[i].date <= target) found = entries[i]; else break;
-  }
-  return found;
+function normDateInput(s){
+  var t = toLatin(String(s || '').trim());
+  var m = t.match(/(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
+  if(m) return m[1] + '/' + pad2(m[2]) + '/' + pad2(m[3]);
+  return '';
 }
-async function fillNojumi(){
-  var inp = getInputs();
-  if(!inp.city_code){ setStatus('أدخل رمز المدينة لربط الجدولين.'); return {ok:false}; }
-  if(!inp.city_name){ setStatus('أدخل اسم المدينة.'); return {ok:false}; }
-  if(!isFinite(inp.lat) || !isFinite(inp.lng)){ setStatus('أدخل خط العرض وخط الطول.'); return {ok:false}; }
-  if(!inp.greg_year || inp.greg_year < 1900 || inp.greg_year > 2100){ setStatus('أدخل السنة الميلادية بين 1900 و 2100.'); return {ok:false}; }
-  setStatus('جارٍ جلب النجومي للسنة كاملة: المنطقة الزمنية ثم المواقيت ثم الأبراج...');
-  var r1 = await nojumiPost(NJ_MOON_TZ, {lat:inp.lat, lng:inp.lng});
-  if(!r1.ok || !r1.json || r1.json.d === undefined){ setStatus('فشل جلب النجومي: المنطقة الزمنية لم ترجع. لم يحفظ شيء.'); return {ok:false}; }
-  var p1 = null; try{ p1 = JSON.parse(r1.json.d); }catch(e){ p1 = null; }
-  if(!p1 || p1.status !== 'OK'){ setStatus('فشل جلب النجومي: المنطقة الزمنية رجعت بلا OK. لم يحفظ شيء.'); return {ok:false}; }
-  var tc = p1.gmtOffset / 3600;
-  var pt = parseFormatted(p1.formatted || '');
-  var zoneName = p1.zoneName || p1.timeZone || '';
-  var startStr = inp.greg_year + '/01/01';
-  var endStr = inp.greg_year + '/12/31';
-  var maghrebDeg = (zoneName === 'Asia/Tehran' ? '4.5' : '3.75');
-  var params = {key:NJ_PRAYER_KEY, lat:inp.lat, lng:inp.lng, startdate:String(startStr).replace(/\//g,'-'), enddate:String(endStr).replace(/\//g,'-'), lang:'ar', loc:0, ldt:1, maghreb:maghrebDeg, fajr:'17.7'};
-  var qs = new URLSearchParams(params).toString();
-  var prayerUrl = NJ_PRAYER_API + '?' + qs;
-  var prayerTxt = '';
-  try{
-    if(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.CapacitorHttp){
-      var rC = await window.Capacitor.Plugins.CapacitorHttp.get({url:prayerUrl});
-      if(rC && rC.status >= 200 && rC.status < 300 && rC.data != null) prayerTxt = (typeof rC.data === 'string') ? rC.data : JSON.stringify(rC.data);
-    }
-  }catch(e){}
-  if(!prayerTxt){
-    try{
-      var res = await fetch(prayerUrl, {method:'GET'});
-      prayerTxt = await res.text();
-      if(!res.ok){ setStatus('فشل جلب مواقيت النجومي: HTTP ' + res.status + '. لم يحفظ شيء.'); return {ok:false}; }
-    }catch(e){ setStatus('فشل الاتصال بمواقيت النجومي: ' + (e && e.message ? e.message : String(e)) + '. لم يحفظ شيء.'); return {ok:false}; }
-  }
-  var arr = extractPrayerArray(prayerTxt);
-  if(!arr || !arr.length){ setStatus('النجومي رجع ردا بلا أوقات. لم يحفظ شيء.'); return {ok:false}; }
-  var sParts = startStr.split('/');
-  var eParts = endStr.split('/');
-  var r3 = await nojumiPost(NJ_MOON_LIST, {syear:sParts[0], smonth:sParts[1], sday:sParts[2], eyear:eParts[0], emonth:eParts[1], eday:eParts[2], hour:pt.hour, minute:pt.minute, second:pt.second, dst:false, tc:String(tc), borjFilter:'', showShamsi:false, showQamari:true, showGregorian:true, solarMonthDisplay:false, lunarMonthDisplay:'0', hijriAdjustment:'0'});
-  if(!r3.ok || !r3.json || r3.json.d === undefined){ setStatus('فشل جلب أبراج النجومي. لم يحفظ شيء.'); return {ok:false}; }
+async function fillNojumiBorj(){
+  var country = el('in-country').value.trim();
+  var tcRaw = toLatin(el('in-tc').value.trim());
+  var tc = parseFloat(tcRaw);
+  var start = normDateInput(el('in-start').value);
+  var end = normDateInput(el('in-end').value);
+  var borjFilter = el('in-borj-filter').value.trim();
+  if(!country){ el('status-borj').textContent = 'أدخل اسم الدولة.'; return {ok:false}; }
+  if(!isFinite(tc)){ el('status-borj').textContent = 'أدخل الفارق الزمني لعاصمة الدولة كما يظهر في صفحة النجومي.'; return {ok:false}; }
+  if(!start || !end){ el('status-borj').textContent = 'أدخل تاريخ الابتداء وتاريخ الانتهاء بصيغة YYYY/MM/DD.'; return {ok:false}; }
+  el('status-borj').textContent = 'جارٍ جلب أبراج الدولة ' + country + '...';
+  var sParts = start.split('/');
+  var eParts = end.split('/');
+  var pt = {hour:'12', minute:'00', second:'00'};
+  var r3 = await nojumiPost(NJ_MOON_LIST, {syear:sParts[0], smonth:sParts[1], sday:sParts[2], eyear:eParts[0], emonth:eParts[1], eday:eParts[2], hour:pt.hour, minute:pt.minute, second:pt.second, dst:false, tc:String(tc), borjFilter:borjFilter, showShamsi:false, showQamari:true, showGregorian:true, solarMonthDisplay:false, lunarMonthDisplay:'0', hijriAdjustment:'0'});
+  if(!r3.ok || !r3.json || r3.json.d === undefined){ el('status-borj').textContent = 'فشل جلب أبراج الدولة. لم يحفظ شيء.'; return {ok:false}; }
   var entries = parseMoonCardsWithHijri(r3.json.d);
   entries.sort(function(a,b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
-  if(!entries.length){ setStatus('النجومي رجع أبراجا بلا بطاقات. لم يحفظ شيء.'); return {ok:false}; }
-  var prayerMap = {};
-  var skippedP = 0;
-  arr.forEach(function(item){
-    if(!item || typeof item !== 'object') return;
-    var dateCand = pick(item, ['date','gregorian','gregorianDate','miladi','miladiDate','dayDate','d','datetime']);
-    var gd = dateCand ? extractGregorian(String(dateCand)) : '';
-    if(!gd){
-      var allText = Object.keys(item).map(function(k){ return String(item[k]); }).join(' ');
-      gd = extractGregorian(allText);
-    }
-    if(!gd){ skippedP++; return; }
-    var hijriFromPrayer = null;
-    Object.keys(item).forEach(function(k){
-      var lk = String(k).toLowerCase();
-      if(lk.indexOf('hijri') !== -1 || lk.indexOf('qamari') !== -1 || lk.indexOf('qamary') !== -1){
-        var sp = parseHijriSplit(String(item[k]), '', '');
-        if(sp) hijriFromPrayer = sp;
-      }
-    });
-    prayerMap[gd] = {
-      fajr: normTime(pick(item, ['fajr','fajr_time','azan_fajr'])),
-      sunrise: normTime(pick(item, ['sunrise','sun_rise','tulou'])),
-      dhuhr: normTime(pick(item, ['dhuhr','zuhr','dhuhr_time','azan_dhuhr','azan_zuhr'])),
-      sunset: normTime(pick(item, ['sunset','ghurub','sun_set'])),
-      maghreb: normTime(pick(item, ['maghrib','maghreb','maghrib_time','azan_maghrib'])),
-      midnight: normTime(pick(item, ['midnight','nisf_allayl','half_night'])),
-      astronomicalMidnight: normTime(pick(item, ['astronomicalmidnight','astronomical_midnight','midnight_astronomical','nisf_falaki'])),
-      hijri: hijriFromPrayer
+  if(!entries.length){ el('status-borj').textContent = 'النجومي رجع أبراجا بلا بطاقات. لم يحفظ شيء.'; return {ok:false}; }
+  var rows = entries.map(function(e){
+    var parts = e.date.split('/');
+    return {
+      country: country, tc: tc, greg_date: e.date, greg_year: parseInt(parts[0],10), greg_month: parseInt(parts[1],10), greg_day: parseInt(parts[2],10),
+      borj: e.borj,
+      hijri_day: e.hijri ? e.hijri.day : null, hijri_month_number: e.hijri ? e.hijri.month_number : null,
+      hijri_month_name: e.hijri ? e.hijri.month_name : null, hijri_year: e.hijri ? e.hijri.year : null, hijri_full: e.hijri ? e.hijri.full : null,
+      fetched_at: new Date().toISOString(), source: NJ_MOON_LIST
     };
   });
-  var rows = [];
-  Object.keys(prayerMap).sort().forEach(function(gd){
-    var parts = gd.split('/');
-    var gy = parseInt(parts[0],10), gm = parseInt(parts[1],10), gday = parseInt(parts[2],10);
-    if(gy !== inp.greg_year) return;
-    var bf = borjForDate(entries, gd);
-    var exact = null;
-    for(var i=0;i<entries.length;i++){ if(entries[i].date === gd){ exact = entries[i]; break; } }
-    var hijri = prayerMap[gd].hijri || (exact && exact.hijri ? exact.hijri : null);
-    rows.push({
-      city_code: inp.city_code, city_name: inp.city_name, lat: inp.lat, lng: inp.lng,
-      greg_date: gd, greg_year: gy, greg_month: gm, greg_day: gday,
-      hijri_day: hijri ? hijri.day : null, hijri_month_number: hijri ? hijri.month_number : null,
-      hijri_month_name: hijri ? hijri.month_name : null, hijri_year: hijri ? hijri.year : null, hijri_full: hijri ? hijri.full : null,
-      borj: bf ? bf.borj : null,
-      fajr: prayerMap[gd].fajr, sunrise: prayerMap[gd].sunrise, dhuhr: prayerMap[gd].dhuhr,
-      sunset: prayerMap[gd].sunset, maghreb: prayerMap[gd].maghreb, midnight: prayerMap[gd].midnight,
-      astronomicalMidnight: prayerMap[gd].astronomicalMidnight,
-      fetched_at: new Date().toISOString(), source: prayerUrl + ' + ' + NJ_MOON_LIST
-    });
-  });
-  if(!rows.length){ setStatus('النجومي رجع أوقاتا بلا تواريخ صالحة. لم يحفظ شيء.'); return {ok:false}; }
-  var old = loadTable(KEY_N).filter(function(r){ return !(r.city_code === inp.city_code && r.greg_year === inp.greg_year); });
-  var merged = upsertRows(old, rows, function(r){ return r.city_code + '|' + r.greg_date; });
-  saveTable(KEY_N, merged);
-  lastSources.nojumi = prayerUrl + ' + ' + NJ_MOON_LIST;
+  var old = loadTable(KEY_B).filter(function(r){ return !(r.country === country && r.greg_date >= start && r.greg_date <= end); });
+  var merged = upsertRows(old, rows, function(r){ return r.country + '|' + r.greg_date; });
+  saveTable(KEY_B, merged);
   updateCounts();
-  setStatus('تمت تعبئة النجومي: ' + rows.length + ' صفا. بطاقات البرج: ' + entries.length + '. صفوف مواقيت متخطاة بلا تاريخ: ' + skippedP + '. ملاحظة: الهجري في النجومي يحفظ فقط حيث أرجعه الخادم.');
+  el('status-borj').textContent = 'تم جلب أبراج ' + country + ': ' + rows.length + ' حدثا. كل حدث محفوظ بتاريخه فقط، دون تمديد.';
   return {ok:true, count:rows.length};
 }
-function joinRows(){
-  var sArr = loadTable(KEY_S);
-  var nArr = loadTable(KEY_N);
-  var nMap = {};
-  nArr.forEach(function(r){ nMap[r.city_code + '|' + r.lat + '|' + r.lng + '|' + r.greg_date] = r; });
-  var out = [];
-  sArr.forEach(function(s){
-    var n = nMap[s.city_code + '|' + s.lat + '|' + s.lng + '|' + s.greg_date];
-    if(n) out.push({s:s, n:n});
-  });
-  return out;
-}
 function renderComparisons(){
-  var joined = joinRows();
-  var hijriCompared = 0, hijriMatched = 0, borjCompared = 0, borjMatched = 0;
-  var prayerTotals = {fajr:[0,0], sunrise:[0,0], dhuhr:[0,0], sunset:[0,0], maghreb:[0,0], midnight:[0,0]};
-  var mapPrayer = [['fajr','fajr','dawnTime'],['sunrise','sunrise','sunriseTime'],['dhuhr','dhuhr','dhuhrTime'],['sunset','sunset','sunsetTime'],['maghreb','maghreb','maghrebTime'],['midnight','midnight','midnightTime']];
-  joined.forEach(function(j){
-    var s = j.s, n = j.n;
-    if(s.hijri_day != null && n.hijri_day != null){
-      hijriCompared++;
-      if(s.hijri_day === n.hijri_day && s.hijri_month_number === n.hijri_month_number && s.hijri_year === n.hijri_year) hijriMatched++;
-    }
-    if(s.borj_true || s.borj_common){
-      if(n.borj){
-        borjCompared++;
-        if(normAr(n.borj) === normAr(s.borj_true) || normAr(n.borj) === normAr(s.borj_common)) borjMatched++;
-      }
-    }
+  var sArr = loadTable(KEY_S);
+  var pArr = loadTable(KEY_P);
+  var bArr = loadTable(KEY_B);
+  var pMap = {};
+  pArr.forEach(function(r){ pMap[r.lat + '|' + r.lng + '|' + r.greg_date] = r; });
+  var joinedP = [];
+  sArr.forEach(function(s){ var n = pMap[s.lat + '|' + s.lng + '|' + s.greg_date]; if(n) joinedP.push({s:s, n:n}); });
+  var mapPrayer = [['fajr','dawnTime'],['sunrise','sunriseTime'],['dhuhr','dhuhrTime'],['sunset','sunsetTime'],['maghreb','maghrebTime'],['midnight','midnightTime']];
+  var totals = {};
+  mapPrayer.forEach(function(mp){ totals[mp[0]] = [0,0]; });
+  joinedP.forEach(function(j){
     mapPrayer.forEach(function(mp){
-      var nv = n[mp[1]], sv = s[mp[2]];
-      if(nv && sv){
-        prayerTotals[mp[0]][0]++;
-        if(nv === sv) prayerTotals[mp[0]][1]++;
-      }
+      var nv = j.n[mp[0]], sv = j.s[mp[1]];
+      if(nv && sv){ totals[mp[0]][0]++; if(nv === sv) totals[mp[0]][1]++; }
     });
   });
-  el('c-hijri').textContent = joined.length ? (hijriMatched + ' / ' + hijriCompared) : '—';
-  el('c-borj').textContent = joined.length ? (borjMatched + ' / ' + borjCompared) : '—';
-  var diff1 = joined.filter(function(j){
-    var s = j.s, n = j.n;
-    var hDiff = (s.hijri_day != null && n.hijri_day != null && (s.hijri_day !== n.hijri_day || s.hijri_month_number !== n.hijri_month_number || s.hijri_year !== n.hijri_year));
-    var bDiff = (n.borj && (s.borj_true || s.borj_common) && normAr(n.borj) !== normAr(s.borj_true) && normAr(n.borj) !== normAr(s.borj_common));
-    return hDiff || bDiff;
-  });
-  var html1 = '<p class="small">أيام مشتركة: ' + joined.length + ' — هجري مقارن: ' + hijriCompared + ' مطابق: ' + hijriMatched + ' — برج مقارن: ' + borjCompared + ' مطابق: ' + borjMatched + ' — اختلافات: ' + diff1.length + '</p>';
-  if(!joined.length) html1 += '<p class="small">لا توجد أيام مشتركة بعد. عبئ الجدولين لنفس المدينة ونفس السنة ونفس التاريخ الميلادي.</p>';
-  else if(!diff1.length) html1 += '<p class="ok">لا اختلافات في الهجري والبرج على الأيام المقارنة.</p>';
-  else{
-    html1 += '<table><tr><th>الميلادي</th><th>هجري الصايغ</th><th>هجري النجومي</th><th>برج الصايغ</th><th>برج النجومي</th></tr>';
-    diff1.slice(0,30).forEach(function(j){
-      html1 += '<tr><td>' + escHtml(j.s.greg_date) + '</td><td>' + escHtml(j.s.hijri_full || '—') + '</td><td>' + escHtml(j.n.hijri_full || '—') + '</td><td>' + escHtml([j.s.borj_true, j.s.borj_common].filter(Boolean).join(' / ') || '—') + '</td><td>' + escHtml(j.n.borj || '—') + '</td></tr>';
-    });
-    html1 += '</table>';
-  }
-  el('cmp1').innerHTML = html1;
-  var diff2 = joined.filter(function(j){
-    return mapPrayer.some(function(mp){ var nv = j.n[mp[1]], sv = j.s[mp[2]]; return nv && sv && nv !== sv; });
-  });
-  var html2 = '<p class="small">أيام مشتركة: ' + joined.length + ' — اختلافات: ' + diff2.length + '</p>';
-  Object.keys(prayerTotals).forEach(function(k){
-    html2 += '<p class="small">' + k + ': مطابق ' + prayerTotals[k][1] + ' من ' + prayerTotals[k][0] + '</p>';
-  });
-  if(joined.length && diff2.length){
-    html2 += '<table><tr><th>الميلادي</th><th>الفجر</th><th>الشروق</th><th>الظهر</th><th>الغروب</th><th>المغرب</th><th>نصف الليل</th></tr>';
-    diff2.slice(0,30).forEach(function(j){
+  var diffP = joinedP.filter(function(j){ return mapPrayer.some(function(mp){ var nv = j.n[mp[0]], sv = j.s[mp[1]]; return nv && sv && nv !== sv; }); });
+  var htmlP = '<p class="small">أيام مشتركة: ' + joinedP.length + ' — اختلافات: ' + diffP.length + '</p>';
+  Object.keys(totals).forEach(function(k){ htmlP += '<p class="small">' + k + ': مطابق ' + totals[k][1] + ' من ' + totals[k][0] + '</p>'; });
+  if(joinedP.length && diffP.length){
+    htmlP += '<table><tr><th>الميلادي</th><th>الفجر</th><th>الشروق</th><th>الظهر</th><th>الغروب</th><th>المغرب</th><th>نصف الليل</th></tr>';
+    diffP.slice(0,30).forEach(function(j){
       function cell(sv, nv){ if(!sv || !nv) return '<span class="na">—</span>'; if(sv === nv) return '<span class="ok">' + escHtml(sv) + '</span>'; return '<span class="no">' + escHtml(sv) + ' / ' + escHtml(nv) + '</span>'; }
-      html2 += '<tr><td>' + escHtml(j.s.greg_date) + '</td><td>' + cell(j.s.dawnTime, j.n.fajr) + '</td><td>' + cell(j.s.sunriseTime, j.n.sunrise) + '</td><td>' + cell(j.s.dhuhrTime, j.n.dhuhr) + '</td><td>' + cell(j.s.sunsetTime, j.n.sunset) + '</td><td>' + cell(j.s.maghrebTime, j.n.maghreb) + '</td><td>' + cell(j.s.midnightTime, j.n.midnight) + '</td></tr>';
+      htmlP += '<tr><td>' + escHtml(j.s.greg_date) + '</td><td>' + cell(j.s.dawnTime, j.n.fajr) + '</td><td>' + cell(j.s.sunriseTime, j.n.sunrise) + '</td><td>' + cell(j.s.dhuhrTime, j.n.dhuhr) + '</td><td>' + cell(j.s.sunsetTime, j.n.sunset) + '</td><td>' + cell(j.s.maghrebTime, j.n.maghreb) + '</td><td>' + cell(j.s.midnightTime, j.n.midnight) + '</td></tr>';
     });
-    html2 += '</table><p class="small">في كل خلية: الصايغ / النجومي.</p>';
-  } else if(joined.length && !diff2.length) html2 += '<p class="ok">لا اختلافات في المواقيت المشتركة.</p>';
-  el('cmp2').innerHTML = html2;
+    htmlP += '</table><p class="small">في كل خلية: الصايغ / النجومي.</p>';
+  } else if(joinedP.length && !diffP.length) htmlP += '<p class="ok">لا اختلافات في المواقيت المشتركة.</p>';
+  el('cmp-prayer').innerHTML = htmlP;
+  var sMap = {};
+  sArr.forEach(function(r){ sMap[r.greg_date] = r; });
+  var compared = 0, matchedBorj = 0, matchedHijri = 0, hijriCompared = 0;
+  var diffB = [];
+  bArr.forEach(function(ev){
+    var s = sMap[ev.greg_date];
+    if(!s) return;
+    compared++;
+    var bMatch = (normAr(ev.borj) === normAr(s.borj_true) || normAr(ev.borj) === normAr(s.borj_common));
+    if(bMatch) matchedBorj++;
+    var hMatch = null;
+    if(ev.hijri_day != null && s.hijri_day != null){
+      hijriCompared++;
+      hMatch = (ev.hijri_day === s.hijri_day && ev.hijri_month_number === s.hijri_month_number && ev.hijri_year === s.hijri_year);
+      if(hMatch) matchedHijri++;
+    }
+    if(!bMatch || hMatch === false) diffB.push({ev:ev, s:s, bMatch:bMatch, hMatch:hMatch});
+  });
+  var htmlB = '<p class="small">أحداث مقارنة: ' + compared + ' — برج مطابق: ' + matchedBorj + ' — هجري مقارن: ' + hijriCompared + ' مطابق: ' + matchedHijri + ' — اختلافات: ' + diffB.length + '</p>';
+  if(!compared) htmlB += '<p class="small">لا توجد أحداث مشتركة بعد. عبئ الصايغ لنفس السنة، واجلب أبراج الدولة لنفس المدى.</p>';
+  else if(!diffB.length) htmlB += '<p class="ok">لا اختلافات في أحداث الأبراج المقارنة.</p>';
+  else{
+    htmlB += '<table><tr><th>الميلادي</th><th>هجري الصايغ</th><th>هجري مع البرج</th><th>برج الصايغ</th><th>برج النجومي</th></tr>';
+    diffB.slice(0,30).forEach(function(j){
+      htmlB += '<tr><td>' + escHtml(j.ev.greg_date) + '</td><td>' + escHtml(j.s.hijri_full || '—') + '</td><td>' + escHtml(j.ev.hijri_full || '—') + '</td><td>' + escHtml([j.s.borj_true, j.s.borj_common].filter(Boolean).join(' / ') || '—') + '</td><td>' + escHtml(j.ev.borj || '—') + '</td></tr>';
+    });
+    htmlB += '</table>';
+  }
+  el('cmp-borj').innerHTML = htmlB;
 }
 function buildSQL(){
   var sArr = loadTable(KEY_S);
-  var nArr = loadTable(KEY_N);
-  function val(v){
-    if(v === null || v === undefined || v === '') return 'NULL';
-    if(typeof v === 'number') return String(v);
-    return "'" + escSql(v) + "'";
-  }
+  var pArr = loadTable(KEY_P);
+  var bArr = loadTable(KEY_B);
+  var hObj = loadObj(KEY_H);
+  function val(v){ if(v === null || v === undefined || v === '') return 'NULL'; if(typeof v === 'number') return String(v); return "'" + escSql(v) + "'"; }
   var sql = '';
   sql += 'CREATE TABLE IF NOT EXISTS sayegh_days (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  city_code TEXT NOT NULL,\n  city_name TEXT NOT NULL,\n  lat REAL NOT NULL,\n  lng REAL NOT NULL,\n  greg_date TEXT NOT NULL,\n  greg_year INTEGER NOT NULL,\n  greg_month INTEGER NOT NULL,\n  greg_day INTEGER NOT NULL,\n  hijri_day INTEGER,\n  hijri_month_number INTEGER,\n  hijri_month_name TEXT,\n  hijri_year INTEGER,\n  hijri_full TEXT,\n  borj_true TEXT,\n  borj_common TEXT,\n  dawnTime TEXT,\n  imsakTime TEXT,\n  subhTime TEXT,\n  sunriseTime TEXT,\n  dhuhrTime TEXT,\n  asrTime_1 TEXT,\n  asrTime_2 TEXT,\n  sunsetTime TEXT,\n  maghrebTime TEXT,\n  ishaTime TEXT,\n  midnightTime TEXT,\n  saharTime TEXT,\n  zawalTime TEXT,\n  moonriseTime TEXT,\n  moonsetTime TEXT,\n  farsiDate TEXT,\n  fetched_at TEXT,\n  source TEXT,\n  UNIQUE(city_code, greg_date)\n);\n';
-  sql += 'CREATE TABLE IF NOT EXISTS nojumi_days (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  city_code TEXT NOT NULL,\n  city_name TEXT NOT NULL,\n  lat REAL NOT NULL,\n  lng REAL NOT NULL,\n  greg_date TEXT NOT NULL,\n  greg_year INTEGER NOT NULL,\n  greg_month INTEGER NOT NULL,\n  greg_day INTEGER NOT NULL,\n  hijri_day INTEGER,\n  hijri_month_number INTEGER,\n  hijri_month_name TEXT,\n  hijri_year INTEGER,\n  hijri_full TEXT,\n  borj TEXT,\n  fajr TEXT,\n  sunrise TEXT,\n  dhuhr TEXT,\n  sunset TEXT,\n  maghreb TEXT,\n  midnight TEXT,\n  astronomicalMidnight TEXT,\n  fetched_at TEXT,\n  source TEXT,\n  UNIQUE(lat, lng, greg_date)\n);\n';
+  sql += 'CREATE TABLE IF NOT EXISTS nojumi_prayer_days (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  city_code TEXT,\n  city_name TEXT,\n  lat REAL NOT NULL,\n  lng REAL NOT NULL,\n  greg_date TEXT NOT NULL,\n  greg_year INTEGER NOT NULL,\n  greg_month INTEGER NOT NULL,\n  greg_day INTEGER NOT NULL,\n  fajr TEXT,\n  sunrise TEXT,\n  dhuhr TEXT,\n  sunset TEXT,\n  maghreb TEXT,\n  midnight TEXT,\n  astronomicalMidnight TEXT,\n  fetched_at TEXT,\n  source TEXT,\n  UNIQUE(lat, lng, greg_date)\n);\n';
+  sql += 'CREATE TABLE IF NOT EXISTS nojumi_borj_events (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  country TEXT NOT NULL,\n  tc REAL NOT NULL,\n  greg_date TEXT NOT NULL,\n  greg_year INTEGER NOT NULL,\n  greg_month INTEGER NOT NULL,\n  greg_day INTEGER NOT NULL,\n  borj TEXT,\n  hijri_day INTEGER,\n  hijri_month_number INTEGER,\n  hijri_month_name TEXT,\n  hijri_year INTEGER,\n  hijri_full TEXT,\n  fetched_at TEXT,\n  source TEXT,\n  UNIQUE(country, greg_date)\n);\n';
+  sql += 'CREATE TABLE IF NOT EXISTS najaf_hijri_today (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  horizon TEXT NOT NULL,\n  greg_date TEXT NOT NULL,\n  hijri_day INTEGER,\n  hijri_month_number INTEGER,\n  hijri_month_name TEXT,\n  hijri_year INTEGER,\n  hijri_full TEXT,\n  fetched_at TEXT,\n  source TEXT,\n  UNIQUE(greg_date)\n);\n';
   var sCols = ['city_code','city_name','lat','lng','greg_date','greg_year','greg_month','greg_day','hijri_day','hijri_month_number','hijri_month_name','hijri_year','hijri_full','borj_true','borj_common','dawnTime','imsakTime','subhTime','sunriseTime','dhuhrTime','asrTime_1','asrTime_2','sunsetTime','maghrebTime','ishaTime','midnightTime','saharTime','zawalTime','moonriseTime','moonsetTime','farsiDate','fetched_at','source'];
-  sArr.forEach(function(r){
-    sql += 'INSERT INTO sayegh_days (' + sCols.join(',') + ') VALUES (' + sCols.map(function(c){ return val(r[c]); }).join(',') + ');\n';
-  });
-  var nCols = ['city_code','city_name','lat','lng','greg_date','greg_year','greg_month','greg_day','hijri_day','hijri_month_number','hijri_month_name','hijri_year','hijri_full','borj','fajr','sunrise','dhuhr','sunset','maghreb','midnight','astronomicalMidnight','fetched_at','source'];
-  nArr.forEach(function(r){
-    sql += 'INSERT INTO nojumi_days (' + nCols.join(',') + ') VALUES (' + nCols.map(function(c){ return val(r[c]); }).join(',') + ');\n';
-  });
+  sArr.forEach(function(r){ sql += 'INSERT INTO sayegh_days (' + sCols.join(',') + ') VALUES (' + sCols.map(function(c){ return val(r[c]); }).join(',') + ');\n'; });
+  var pCols = ['city_code','city_name','lat','lng','greg_date','greg_year','greg_month','greg_day','fajr','sunrise','dhuhr','sunset','maghreb','midnight','astronomicalMidnight','fetched_at','source'];
+  pArr.forEach(function(r){ sql += 'INSERT INTO nojumi_prayer_days (' + pCols.join(',') + ') VALUES (' + pCols.map(function(c){ return val(r[c]); }).join(',') + ');\n'; });
+  var bCols = ['country','tc','greg_date','greg_year','greg_month','greg_day','borj','hijri_day','hijri_month_number','hijri_month_name','hijri_year','hijri_full','fetched_at','source'];
+  bArr.forEach(function(r){ sql += 'INSERT INTO nojumi_borj_events (' + bCols.join(',') + ') VALUES (' + bCols.map(function(c){ return val(r[c]); }).join(',') + ');\n'; });
+  if(hObj){
+    var hCols = ['horizon','greg_date','hijri_day','hijri_month_number','hijri_month_name','hijri_year','hijri_full','fetched_at','source'];
+    sql += 'INSERT INTO najaf_hijri_today (' + hCols.join(',') + ') VALUES (' + hCols.map(function(c){ return val(hObj[c]); }).join(',') + ');\n';
+  }
   return sql;
 }
 function exportSQL(){
@@ -638,31 +604,24 @@ function exportSQL(){
     a.remove();
     URL.revokeObjectURL(url);
   }catch(e){}
-  setStatus('تم إنشاء تصدير SQL: ' + loadTable(KEY_S).length + ' صفا صايغ، ' + loadTable(KEY_N).length + ' صفا نجومي.');
+  setStatus('تم إنشاء تصدير SQL.');
 }
 el('btn-sayegh').onclick = async function(){ setBusy(true); try{ await fillSayegh(); }catch(e){ setStatus('فشل الصايغ: ' + (e && e.message ? e.message : String(e))); } setBusy(false); };
-el('btn-nojumi').onclick = async function(){ setBusy(true); try{ await fillNojumi(); }catch(e){ setStatus('فشل النجومي: ' + (e && e.message ? e.message : String(e))); } setBusy(false); };
-el('btn-both').onclick = async function(){
-  setBusy(true);
-  try{
-    var a = await fillSayegh();
-    if(a.ok) await fillNojumi();
-    renderComparisons();
-  }catch(e){ setStatus('فشل: ' + (e && e.message ? e.message : String(e))); }
-  setBusy(false);
-};
+el('btn-prayer').onclick = async function(){ setBusy(true); try{ await fillNojumiPrayer(); }catch(e){ el('status-prayer').textContent = 'فشل المواقيت: ' + (e && e.message ? e.message : String(e)); } setBusy(false); };
+el('btn-najaf').onclick = async function(){ setBusy(true); try{ await fetchNajafHijriToday(); }catch(e){ el('status-najaf').textContent = 'فشل: ' + (e && e.message ? e.message : String(e)); } setBusy(false); };
+el('btn-borj').onclick = async function(){ setBusy(true); try{ await fillNojumiBorj(); }catch(e){ el('status-borj').textContent = 'فشل الأبراج: ' + (e && e.message ? e.message : String(e)); } setBusy(false); };
 el('btn-compare').onclick = function(){ renderComparisons(); setStatus('تم عرض المقارنتين.'); };
 el('btn-export').onclick = function(){ exportSQL(); };
 el('btn-clear').onclick = function(){
-  try{ localStorage.removeItem(KEY_S); localStorage.removeItem(KEY_N); }catch(e){}
-  lastSources = {sayegh:'', nojumi:''};
+  try{ localStorage.removeItem(KEY_S); localStorage.removeItem(KEY_P); localStorage.removeItem(KEY_B); localStorage.removeItem(KEY_H); }catch(e){}
   updateCounts();
-  el('cmp1').innerHTML = '';
-  el('cmp2').innerHTML = '';
+  el('cmp-prayer').innerHTML = '';
+  el('cmp-borj').innerHTML = '';
   el('sql-out').value = '';
-  el('c-hijri').textContent = '—';
-  el('c-borj').textContent = '—';
-  setStatus('تم مسح الجدولين.');
+  el('status-prayer').textContent = 'بانتظار التعبئة.';
+  el('status-najaf').textContent = 'بانتظار الجلب.';
+  el('status-borj').textContent = 'بانتظار الجلب.';
+  setStatus('تم مسح الكل.');
 };
 updateCounts();
 </script>
