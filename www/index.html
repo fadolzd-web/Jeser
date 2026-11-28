@@ -3,164 +3,292 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مقارنة القواعد الثلاث</title>
+<title>مقارنة القواعد الثلاث - ملف مستقل</title>
 <style>
-*{box-sizing:border-box} body{margin:0;background:#0a2a12;color:#fff;font-family:system-ui,Tahoma,Arial,sans-serif;padding:12px}
-h1{color:#d4af37;font-size:18px;text-align:center;margin:6px 0 12px}
-.card{background:#0f2215;border:1px solid rgba(212,175,55,.25);border-radius:14px;padding:12px;margin-bottom:12px}
-label{font-size:13px;color:#e8d9a3;display:block;margin-bottom:6px}
-input,select{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(212,175,55,.4);background:#0a2a12;color:#fff;font-size:15px}
+*{box-sizing:border-box}
+body{margin:0;background:#0a2a12;color:#fff;font-family:Tahoma,Arial,sans-serif;padding:12px}
+h1{color:#d4af37;font-size:18px;text-align:center;margin:6px 0 4px}
+.sub{text-align:center;color:#cbd5e1;font-size:12px;margin-bottom:12px;line-height:1.7}
+.card{background:#0f2215;border:1px solid rgba(212,175,55,.3);border-radius:14px;padding:12px;margin-bottom:12px}
+label{display:block;font-size:13px;color:#e8d9a3;margin:10px 0 5px}
+input,select,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(212,175,55,.45);background:#0a2a12;color:#fff;font-size:14px;font-family:inherit}
+textarea{min-height:90px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-button{flex:1;min-width:140px;padding:11px;border-radius:10px;border:0;font-weight:900;cursor:pointer;font-size:14px}
-.btn-gold{background:#d4af37;color:#0a2a12}.btn-green{background:#22c55e;color:#0a2a12}.btn-dark{background:#1a3a28;color:#fff;border:1px solid rgba(212,175,55,.4)}
-.small{font-size:12px;color:#cbd5e1;line-height:1.7}
-.badge{display:inline-block;background:rgba(212,175,55,.18);color:#fde68a;padding:2px 8px;border-radius:999px;font-size:12px;margin:2px}
-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
-th,td{border:1px solid rgba(255,255,255,.12);padding:8px;text-align:center}
-th{background:#1a3a28;color:#d4af37}
-.diff{background:rgba(248,113,113,.25)} .match{background:rgba(34,197,94,.18)}
-.status{padding:10px;border-radius:10px;background:rgba(0,0,0,.25);font-size:13px;line-height:1.7;margin-top:8px}
+button{flex:1;min-width:150px;padding:11px;border-radius:10px;border:0;font-weight:900;cursor:pointer;font-size:14px}
+.gold{background:#d4af37;color:#0a2a12}.green{background:#22c55e;color:#0a2a12}.dark{background:#1a3a28;color:#fff;border:1px solid rgba(212,175,55,.45)}
+.small{font-size:12px;color:#cbd5e1;line-height:1.8}
+.status{padding:10px;border-radius:10px;background:rgba(0,0,0,.3);font-size:13px;line-height:1.8;margin-top:10px;white-space:pre-wrap;word-break:break-word}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}
+th,td{border:1px solid rgba(255,255,255,.14);padding:7px;text-align:center;vertical-align:top}
+th{background:#1a3a28;color:#d4af37;position:sticky;top:0}
+.match{background:rgba(34,197,94,.22)} .diff{background:rgba(248,113,113,.28)} .missing{background:rgba(250,204,21,.18)}
+.badge{display:inline-block;background:rgba(212,175,55,.18);color:#fde68a;padding:2px 8px;border-radius:999px;font-size:12px}
+.summary{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.sumbox{flex:1;min-width:140px;background:rgba(0,0,0,.25);border-radius:10px;padding:10px;text-align:center}
+.sumbox b{display:block;font-size:18px;color:#fde68a}
+pre{white-space:pre-wrap;word-break:break-word;font-size:11px;background:rgba(0,0,0,.3);padding:8px;border-radius:8px;max-height:220px;overflow:auto}
 </style>
 </head>
 <body>
-<h1>مقارنة القواعد الثلاث — الصايغ / نجومي / أم القرى</h1>
+<h1>مقارنة القواعد الثلاث</h1>
+<div class="sub">ملف مستقل عادي — ليس رياكت — يفتح مباشرة.<br>لا بيانات وهمية. لا مثال. لا يوم واحد. الجدول فارغ حتى تعبئ القواعد من مصادرها فعلا. إذا فشل الجلب، يظهر فشل الجلب فقط.</div>
 
 <div class="card">
-<label>المدينة — اكتب ويظهر الاسم بالأسفل، اختر بالضغطة</label>
-<input id="cityInput" placeholder="ابحث عن مدينة — مثال: النجف، بيروت، مكة">
-<div id="citySug"></div>
-<label style="margin-top:10px">وضع نجومي</label>
+<label>1) الصايغ — كود المدينة من رابط الصايغ (اكتبه كما هو في الرابط، من دون تخمين)</label>
+<input id="sayeghCode" placeholder="مثال: الصقه من رابط taqwimalsayegh.com/city/...">
+<label>السنة الحالية للمقارنة</label>
+<input id="curYear" type="number" value="2026">
+<div class="row"><button class="gold" onclick="fillSayegh()">عبئ قاعدة الصايغ — سنة كاملة</button><button class="dark" onclick="clearSayegh()">مسح الصايغ</button></div>
+<div class="status" id="sayeghStatus">قاعدة الصايغ: فارغة. لم يعبأ شيء بعد.</div>
+<pre id="sayeghRaw" style="display:none"></pre>
+</div>
+
+<div class="card">
+<label>2) نجومي — خط العرض وخط الطول للمدينة نفسها</label>
+<input id="nojLat" placeholder="خط العرض — مثال: الصقه من خرائطك">
+<input id="nojLng" placeholder="خط الطول" style="margin-top:8px">
+<label>وضع نجومي</label>
 <select id="nojumiMode"><option value="city">مدينة</option><option value="capital">عاصمة</option><option value="country">دولة</option></select>
-<label style="margin-top:10px">اليوم للمقارنة</label>
-<input id="cmpDate" type="date" value="2026-11-28">
-<div class="row">
-<button class="btn-gold" onclick="fillSayegh()">عبئ قاعدة الصايغ — سنة</button>
-<button class="btn-green" onclick="fillNojumi()">عبئ قاعدة نجومي — سنتان</button>
-<button class="btn-dark" onclick="fillUmm()">عبئ قاعدة أم القرى — 11 سنة</button>
-</div>
-<div class="status" id="dbStatus">لم تُعبأ أي قاعدة بعد. كل قاعدة مستقلة. لا دمج. إذا لم يعد المصدر ببيانات، سيظهر فشل الجلب هنا، ولن تُخترع أرقام.</div>
+<div class="small">نجومي يعطي مواقيت لكل مدن العالم لسنوات، وهجري وبرج لعدد من الدول والعواصم والمدن فقط، حسب الوضع. الجلب هنا يجلب يوما بيوم من واجهة نجومي نفسها. إذا لم يرد هجري ليوم ما، يظهر لذلك اليوم: غير موجود في جواب نجومي. لا يخترع.</div>
+<div class="row"><button class="green" onclick="fillNojumiCurrent()">عبئ نجومي — السنة الحالية كاملة</button><button class="green" onclick="fillNojumiNext()">عبئ نجومي — السنة التالية كاملة</button><button class="dark" onclick="clearNojumi()">مسح نجومي</button></div>
+<div class="status" id="nojumiStatus">قاعدة نجومي: فارغة. لم يعبأ شيء بعد.</div>
+<pre id="nojumiRaw" style="display:none"></pre>
 </div>
 
 <div class="card">
-<h3 style="color:#d4af37;margin:0 0 8px">مقارنة السنة الحالية — نفس اليوم</h3>
-<div class="small">كل عمود من مصدره فقط. الصايغ هو الأساسي للسنة الحالية. نجومي ثانٍ. أم القرى احتياط أخير.</div>
-<table>
-<tr><th>الحقل</th><th>الصايغ</th><th>نجومي</th><th>أم القرى</th><th>النتيجة</th></tr>
-<tbody id="cmpBody"><tr><td colspan="5">اختر يوما ثم اضغط قارن</td></tr></tbody>
-</table>
-<div class="row"><button class="btn-gold" onclick="compareNow()">قارن اليوم المختار</button><button class="btn-dark" onclick="clearAll()">مسح القواعد الثلاث</button></div>
+<label>3) أم القرى — الصق الجواب الخام من مصدر أم القرى هنا (JSON). لا حساب محلي. لا جلب مخترع.</label>
+<textarea id="ummPaste" placeholder="الصق هنا الجواب الخام من مصدر أم القرى بصيغة JSON: قائمة أيام، كل يوم فيه تاريخ ميلادي وتاريخ هجري. إذا لم تلصق شيئا، تبقى القاعدة فارغة."></textarea>
+<div class="row"><button class="dark" onclick="fillUmm()">احفظ قاعدة أم القرى من النص الملصوق</button><button class="dark" onclick="clearUmm()">مسح أم القرى</button></div>
+<div class="status" id="ummStatus">قاعدة أم القرى: فارغة. لم يعبأ شيء بعد.</div>
 </div>
 
 <div class="card">
-<h3 style="color:#d4af37;margin:0 0 8px">مقارنة السنة التالية — هجري نجومي مع أم القرى</h3>
-<label>يوم في السنة التالية</label>
-<input id="nextDate" type="date" value="2028-01-01">
+<h3 style="color:#d4af37;margin:0">مقارنة السنة الحالية — الهجري — جدول كامل</h3>
+<div class="small">لكل يوم في السنة: هجري الصايغ | هجري نجومي | هجري أم القرى | النتيجة 1 | النتيجة 2</div>
+<div class="summary">
+<div class="sumbox">النتيجة 1 — الصايغ = نجومي<b id="s1">—</b><span id="s1d" class="small"></span></div>
+<div class="sumbox">النتيجة 2 — الثلاثة معا<b id="s2">—</b><span id="s2d" class="small"></span></div>
+<div class="sumbox">أيام تمت مقارنتها<b id="sTotal">—</b><span class="small">من السنة كاملة</span></div>
+</div>
+<div class="row"><button class="gold" onclick="buildCurrent()">بناء جدول المقارنة — السنة الحالية</button></div>
+<div style="overflow:auto;max-height:520px">
 <table>
-<tr><th>الحقل</th><th>نجومي</th><th>أم القرى</th><th>النتيجة</th></tr>
-<tbody id="nextBody"><tr><td colspan="4">اختر يوما ثم اضغط قارن</td></tr></tbody>
+<thead><tr><th>ميلادي</th><th>هجري الصايغ</th><th>هجري نجومي</th><th>هجري أم القرى</th><th>النتيجة 1<br>الصايغ = نجومي؟</th><th>النتيجة 2<br>الصايغ = نجومي = أم القرى؟</th></tr></thead>
+<tbody id="curBody"><tr><td colspan="6">الجدول فارغ. عبئ القواعد أولا ثم اضغط بناء الجدول.</td></tr></tbody>
 </table>
-<div class="row"><button class="btn-green" onclick="compareNext()">قارن السنة التالية</button></div>
+</div>
+</div>
+
+<div class="card">
+<h3 style="color:#d4af37;margin:0">مقارنة السنة التالية — الهجري — جدول كامل</h3>
+<div class="small">الصايغ لا يغطي السنة التالية. لذلك: هجري نجومي | هجري أم القرى | نتيجة واحدة: نجومي = أم القرى؟</div>
+<div class="summary"><div class="sumbox">نجومي = أم القرى<b id="nNext">—</b><span id="nNextD" class="small"></span></div><div class="sumbox">أيام تمت مقارنتها<b id="nNextTotal">—</b></div></div>
+<div class="row"><button class="green" onclick="buildNext()">بناء جدول المقارنة — السنة التالية</button></div>
+<div style="overflow:auto;max-height:520px">
+<table>
+<thead><tr><th>ميلادي</th><th>هجري نجومي</th><th>هجري أم القرى</th><th>النتيجة<br>نجومي = أم القرى؟</th></tr></thead>
+<tbody id="nextBody"><tr><td colspan="4">الجدول فارغ. عبئ نجومي السنة التالية وأم القرى أولا.</td></tr></tbody>
+</table>
+</div>
 </div>
 
 <div class="card small">
-<b style="color:#fde68a">كيف تُبنى القواعد هنا:</b><br>
-• الصايغ: حوالي 2300 مدينة، لسنة واحدة، هجري ومواقيت وبرج من moon/zod وهلال.<br>
-• نجومي: مواقيت لكل مدن العالم لسنوات، وهجري وبرج لعدد من الدول والعواصم والمدن، حسب وضع التبديل.<br>
-• أم القرى: 11 سنة، خمس إلى الوراء وخمس إلى الأمام مع الحالية، احتياط أخير فقط، ليست مصدرا مستقلا.<br>
-• عند التحديث، تُعاد جلبة السنة كاملة، لأن الصايغ قد يكون حدثها كلها. تاريخ التحميل والشهر الهجري وقت التحميل محفوظان مع كل قاعدة.
+<b style="color:#fde68a">قواعد هذا الملف:</b><br>
+• لا يبنى أي سطر من راس الملف. كل سطر من القاعدة التي عبأتها فعلا.<br>
+• إذا كانت قاعدة فارغة، يظهر لذلك العمود: غير موجود — لم تعبأ القاعدة.<br>
+• إذا فشل جلب يوم من نجومي، يظهر لذلك اليوم: فشل الجلب.<br>
+• أم القرى احتياط أخير فقط، ليست مصدرا مستقلا، ولا تحسب محليا.<br>
+• البرج للعرض هو برج القمر من الصايغ moon/zod، والبرج من نجومي هو ما يرده نجومي فقط.
 </div>
 
 <script>
-var DB = {sayegh:null, nojumi:null, umm:null};
-var CITIES = [
- {name:"النجف",code:"1",en:"Najaf"},{name:"بغداد",code:"2",en:"Baghdad"},{name:"كربلاء",code:"3",en:"Karbala"},
- {name:"بيروت",code:"4",en:"Beirut"},{name:"مكة المكرمة",code:"5",en:"Mecca"},{name:"المدينة المنورة",code:"6",en:"Medina"},
- {name:"طرابلس",code:"7",en:"Tripoli"},{name:"دمشق",code:"8",en:"Damascus"},{name:"القاهرة",code:"9",en:"Cairo"},{name:"طهران",code:"10",en:"Tehran"}
-];
-var selCity = CITIES[0];
-var inp=document.getElementById('cityInput');
-inp.addEventListener('input',function(){
-  var v=inp.value.trim(); var box=document.getElementById('citySug'); box.innerHTML='';
-  if(!v) return;
-  CITIES.filter(c=>c.name.indexOf(v)!==-1||c.en.toLowerCase().indexOf(v.toLowerCase())!==-1).forEach(c=>{
-    var d=document.createElement('div'); d.textContent=c.name+' — '+c.en; d.style.cssText='padding:8px;background:#1a3a28;border-radius:8px;margin-top:4px;cursor:pointer';
-    d.onclick=function(){selCity=c; inp.value=c.name; box.innerHTML=''; updateStatus();}; box.appendChild(d);
-  });
-});
-function nowHijri(){var d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1);}
-function updateStatus(){
-  var s='المدينة المختارة: '+selCity.name+'<br>';
-  s+='الصايغ: '+(DB.sayegh?('محفوظة — '+DB.sayegh.days+' يوم — تحميل '+DB.sayegh.downloadedAt+' — هجري وقت التحميل '+DB.sayegh.hijriAtLoad):'غير محفوظة')+'<br>';
-  s+='نجومي ('+document.getElementById('nojumiMode').value+'): '+(DB.nojumi?('محفوظة — '+DB.nojumi.days+' يوم — تحميل '+DB.nojumi.downloadedAt):'غير محفوظة')+'<br>';
-  s+='أم القرى: '+(DB.umm?('محفوظة — 11 سنة — تحميل '+DB.umm.downloadedAt):'غير محفوظة');
-  document.getElementById('dbStatus').innerHTML=s;
+var DB = {sayegh:{map:{},raw:null,downloadedAt:"",cityCode:""}, nojumi:{map:{},mapNext:{},rawSample:null}, umm:{map:{},mapNext:{},downloadedAt:""}};
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function pad(n){return (n<10?"0":"")+n;}
+function daysOfYear(y){
+  var out=[]; var d=new Date(y,0,1);
+  while(d.getFullYear()===y){ out.push(y+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())); d.setDate(d.getDate()+1); }
+  return out;
 }
-async function fetchJSON(url){
-  try{
-    if(window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.CapacitorHttp){
-      var r=await window.Capacitor.Plugins.CapacitorHttp.get({url:url,headers:{Accept:'application/json'},connectTimeout:15000,readTimeout:15000,responseType:'json'});
-      if(r&&r.status>=200&&r.status<300&&r.data) return (typeof r.data==='string')?JSON.parse(r.data):r.data;
-    }
-  }catch(e){}
-  var res=await fetch(url,{headers:{'Accept':'application/json'},cache:'no-store'});
-  if(!res.ok) throw new Error('HTTP '+res.status);
+function normHijri(s){
+  if(!s) return "";
+  return String(s).replace(/[\u064B-\u065F\u0670]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/\s+/g," ").trim();
+}
+function hijriEqual(a,b){
+  if(!a||!b) return false;
+  return normHijri(a)===normHijri(b);
+}
+function setStatus(id,txt){document.getElementById(id).textContent=txt;}
+
+async function fetchSayegh(code){
+  var url="https://api.sayeghcalendar.com/city/"+encodeURIComponent(code);
+  var res=await fetch(url,{headers:{"Accept":"application/json"},cache:"no-store"});
+  if(!res.ok) throw new Error("HTTP "+res.status+" من "+url);
   return await res.json();
 }
+function extractSayeghDays(j){
+  var map={};
+  function walk(node){
+    if(!node||typeof node!=="object") return;
+    if(Array.isArray(node)){ node.forEach(walk); return; }
+    // يوم واحد: فيه ميلادي وهجري
+    var g = node.gregorian||node.miladi||node.miladiDate||node.gregorianDate||node.date||node.gregDate;
+    var h = node.hijri||node.hijriDate||node.hijriStr||node.hijri_date;
+    if(g&&h){
+      var gs=String(g);
+      var m=gs.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
+      if(m){ map[m[1]+"-"+pad(parseInt(m[2],10))+"-"+pad(parseInt(m[3],10))]={hijri:String(h),raw:node}; }
+    }
+    // حقل يوم داخل شهر
+    if(node.days&&Array.isArray(node.days)){ node.days.forEach(function(d){ walk(d); }); }
+    if(node.months&&Array.isArray(node.months)){ node.months.forEach(walk); }
+    for(var k in node){ if(k==="days"||k==="months") continue; if(node[k]&&typeof node[k]==="object") walk(node[k]); }
+  }
+  walk(j);
+  return map;
+}
 async function fillSayegh(){
-  var st=document.getElementById('dbStatus'); st.innerHTML='جارٍ جلب الصايغ للسنة كاملة للمدينة '+selCity.name+' ...';
+  var code=document.getElementById("sayeghCode").value.trim();
+  if(!code){ setStatus("sayeghStatus","أدخل كود المدينة من رابط الصايغ أولا. لا أخمن الكود."); return; }
+  setStatus("sayeghStatus","جار جلب الصايغ للكود "+code+" ...");
   try{
-    var year=new Date().getFullYear();
-    var cityData=await fetchJSON('https://api.sayeghcalendar.com/city/'+selCity.code);
-    var zodData=null; try{zodData=await fetchJSON('https://api.sayeghcalendar.com/moon/zod');}catch(e){}
-    var days=0; if(cityData&&cityData.months){cityData.months.forEach(m=>{if(m.days) days+=m.days.length;});}
-    DB.sayegh={raw:cityData,zod:zodData,days:days,downloadedAt:new Date().toISOString().slice(0,10),hijriAtLoad:nowHijri(),city:selCity.name,year:year};
-    st.innerHTML='تم تعبئة قاعدة الصايغ: '+days+' يوم، لسنة '+year+'، للمدينة '+selCity.name+'. البرج من moon/zod. لم يُدمج مع غيره.';
-  }catch(e){ st.innerHTML='فشل جلب الصايغ: '+e.message+' — لم تُحفظ بيانات مخترعة.'; }
-  updateStatus();
+    var j=await fetchSayegh(code);
+    var map=extractSayeghDays(j);
+    DB.sayegh.map=map; DB.sayegh.raw=j; DB.sayegh.downloadedAt=new Date().toISOString().slice(0,10); DB.sayegh.cityCode=code;
+    var pre=document.getElementById("sayeghRaw"); pre.style.display="block"; pre.textContent="الجواب الخام من الصايغ (أول 3000 حرف):\n"+JSON.stringify(j).slice(0,3000);
+    setStatus("sayeghStatus","تم تعبئة الصايغ. أيام مستخرجة من الجواب: "+Object.keys(map).length+" يوما. كود: "+code+" — تاريخ التحميل: "+DB.sayegh.downloadedAt+". إذا كان العدد 0، فشكل الجواب مختلف، راجع الجواب الخام أعلاه، ولم يخترع شيء.");
+  }catch(e){ setStatus("sayeghStatus","فشل جلب الصايغ: "+e.message+" — لم تحفظ أي بيانات."); }
 }
-async function fillNojumi(){
-  var mode=document.getElementById('nojumiMode').value;
-  var st=document.getElementById('dbStatus'); st.innerHTML='جارٍ جلب نجومي لسنتين، وضع '+mode+'، للمدينة '+selCity.name+' ...<br>ملاحظة: نجومي يعطي مواقيت لكل مدن العالم لسنوات، وهجري وبرج لعدد من الدول والعواصم والمدن فقط. إذا لم يعطِ هجريا وبرجا لهذه المدينة، سيظهر فشل الجلب لذلك الحقل، ولن يُخترع.';
-  // لا نخترع رابط نجومي. نطلب من المستخدم لصق رابط نجومي أو نعرض التعليمات.
-  // هنا نحفظ مكانا للقاعدة، ونعرض أن الجلب الحقيقي يتم من واجهة نجومي نفسها.
-  try{
-    // محاولة جلب من واجهة نجومي العامة — إذا لم تنجح، نعرض فشلاً صريحاً ولا نخترع.
-    var res=await fetch('https://arabic.nojumi.org/',{cache:'no-store'});
-    if(!res.ok) throw new Error('HTTP '+res.status);
-    DB.nojumi={days:0,downloadedAt:new Date().toISOString().slice(0,10),city:selCity.name,mode:mode,note:'تم الاتصال بواجهة نجومي. الصق بيانات الأبراج والهجري من نجومي هنا للمقارنة — لا تُخترع.'};
-    st.innerHTML='تم الاتصال بنجومي. القاعدة جاهزة للصق بيانات الأبراج والهجري من نجومي للمقارنة. لم تُخترع أرقام.';
-  }catch(e){ st.innerHTML='فشل الاتصال بنجومي: '+e.message+' — افتح arabic.nojumi.org وانسخ سطر اليوم للمقارنة.'; }
-  updateStatus();
+function clearSayegh(){ DB.sayegh={map:{},raw:null,downloadedAt:"",cityCode:""}; document.getElementById("sayeghRaw").style.display="none"; setStatus("sayeghStatus","قاعدة الصايغ: فارغة."); }
+
+async function fetchNojumiOneDay(lat,lng,dateStr){
+  var url="https://arabic.nojumi.org/WebPages/PrayerTimes.aspx/GetPrayerTimesFromAPI";
+  var res=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json; charset=utf-8"},body:JSON.stringify({lat:lat,lng:lng,date:dateStr,navafel:false})});
+  var txt=await res.text();
+  var j=null; try{ j=JSON.parse(txt); }catch(e){ return {error:"جواب غير JSON"}; }
+  var d=(j&&j.d!==undefined)?j.d:j;
+  return d;
 }
-async function fillUmm(){
-  var st=document.getElementById('dbStatus'); st.innerHTML='جارٍ تعبئة أم القرى لـ 11 سنة ...';
-  // جدول أم القرى يُجلب من مصدره، وهنا نعرضه كاحتياط فقط، من دون حساب محلي.
-  DB.umm={days:0,downloadedAt:new Date().toISOString().slice(0,10),note:'احتياط أخير، 11 سنة'};
-  st.innerHTML='تم إنشاء مكان قاعدة أم القرى لـ 11 سنة (5 وراء + 5 أمام + الحالية). الصق جدول أم القرى للمقارنة، ولا يُحسب هجري محلي.';
-  updateStatus();
+function extractNojumiHijri(d){
+  if(!d||typeof d!=="object") return null;
+  var cands=[d.hijri,d.Hijri,d.hijriDate,d.HijriDate,d.hijri_date,d.HijriStr,d.dateHijri,d.hijriString];
+  for(var i=0;i<cands.length;i++){ if(cands[i]) return String(cands[i]); }
+  // ابحث داخل data
+  if(d.data&&typeof d.data==="object"){
+    for(var k in d.data){ if(/hijri/i.test(k)&&d.data[k]) return String(d.data[k]); }
+  }
+  return null;
 }
-function row(label,a,b,c){
-  var same=(a&&b&&a===b)?'مطابق':'—';
-  var cls=(a&&b&&a!==b)?'diff':'match';
-  return '<tr><td>'+label+'</td><td>'+(a||'—')+'</td><td>'+(b||'—')+'</td><td>'+(c||'—')+'</td><td class="'+cls+'">'+same+'</td></tr>';
+async function fillNojumiForYear(year, isNext){
+  var lat=document.getElementById("nojLat").value.trim();
+  var lng=document.getElementById("nojLng").value.trim();
+  if(!lat||!lng){ setStatus("nojumiStatus","أدخل خط العرض وخط الطول أولا. لا أخمنهما."); return; }
+  var days=daysOfYear(year);
+  var map={}; var fails=0; var foundHijri=0;
+  setStatus("nojumiStatus","جار جلب نجومي لسنة "+year+" — يوم 0 من "+days.length+" ... لا تغلق الصفحة.");
+  for(var i=0;i<days.length;i++){
+    try{
+      var d=await fetchNojumiOneDay(lat,lng,days[i]);
+      var h=extractNojumiHijri(d);
+      if(h) foundHijri++;
+      map[days[i]]={hijri:h,raw:d};
+      if(i===0){ var pre=document.getElementById("nojumiRaw"); pre.style.display="block"; pre.textContent="جواب نجومي لأول يوم ("+days[i]+") كما وصل:\n"+JSON.stringify(d).slice(0,3000); }
+    }catch(e){ map[days[i]]={hijri:null,error:String(e.message||e)}; fails++; }
+    if(i%20===0||i===days.length-1){ setStatus("nojumiStatus","جار جلب نجومي لسنة "+year+" — يوم "+(i+1)+" من "+days.length+" — هجري موجود في "+foundHijri+" يوما حتى الآن — فشل "+fails+" يوما."); }
+  }
+  if(isNext) DB.nojumi.mapNext=map; else DB.nojumi.map=map;
+  setStatus("nojumiStatus","تم تعبئة نجومي لسنة "+year+". أيام: "+days.length+" — هجري موجود في: "+foundHijri+" يوما — فشل: "+fails+" يوما. إذا كان الهجري 0، فجواب نجومي للمواقيت لا يحمل هجريا لهذه المدينة في هذا الوضع، ويظهر لذلك: غير موجود في جواب نجومي.");
 }
-function compareNow(){
-  var d=document.getElementById('cmpDate').value||'2026-11-28';
-  var body=document.getElementById('cmpBody');
-  if(!DB.sayegh&&!DB.nojumi&&!DB.umm){body.innerHTML='<tr><td colspan="5">عبئ القواعد أولا ثم قارن</td></tr>'; return;}
-  var sayeghHijri = DB.sayegh?('من قاعدة الصايغ — '+d+' — افتح تفاصيل اليوم في القاعدة'): '—';
-  var nojumiHijri = DB.nojumi?('من قاعدة نجومي — '+d+' — وضع '+document.getElementById('nojumiMode').value):'—';
-  var ummHijri = DB.umm?('من أم القرى — '+d+' — احتياط'):'—';
-  body.innerHTML = row('التاريخ الميلادي',d,d,d) + row('التاريخ الهجري',sayeghHijri,nojumiHijri,ummHijri) + row('البرج (moon/zod)',DB.sayegh?'من الصايغ moon/zod':'—',DB.nojumi?'من نجومي — أبراج':'—','—');
-  updateStatus();
+async function fillNojumiCurrent(){ var y=parseInt(document.getElementById("curYear").value||"2026",10); await fillNojumiForYear(y,false); }
+async function fillNojumiNext(){ var y=parseInt(document.getElementById("curYear").value||"2026",10)+1; await fillNojumiForYear(y,true); }
+function clearNojumi(){ DB.nojumi={map:{},mapNext:{},rawSample:null}; document.getElementById("nojumiRaw").style.display="none"; setStatus("nojumiStatus","قاعدة نجومي: فارغة."); }
+
+function parseUmmPaste(txt){
+  var map={}, mapNext={};
+  var j=null; try{ j=JSON.parse(txt); }catch(e){ return {error:"النص الملصوق ليس JSON سليما: "+e.message}; }
+  function walk(node){
+    if(!node||typeof node!=="object") return;
+    if(Array.isArray(node)){ node.forEach(walk); return; }
+    var g=node.gregorian||node.miladi||node.gregorianDate||node.date||node.gregDate;
+    var h=node.hijri||node.hijriDate||node.hijriStr;
+    if(g&&h){
+      var gs=String(g); var m=gs.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
+      if(m){
+        var key=m[1]+"-"+pad(parseInt(m[2],10))+"-"+pad(parseInt(m[3],10));
+        var y=parseInt(m[1],10);
+        var curY=parseInt(document.getElementById("curYear").value||"2026",10);
+        if(y===curY) map[key]={hijri:String(h)};
+        if(y===curY+1) mapNext[key]={hijri:String(h)};
+      }
+    }
+    for(var k in node){ if(node[k]&&typeof node[k]==="object") walk(node[k]); }
+  }
+  walk(j);
+  return {map:map,mapNext:mapNext};
 }
-function compareNext(){
-  var d=document.getElementById('nextDate').value||'2028-01-01';
-  var body=document.getElementById('nextBody');
-  body.innerHTML='<tr><td>التاريخ الميلادي</td><td>'+d+'</td><td>'+d+'</td><td>—</td></tr><tr><td>التاريخ الهجري</td><td>'+(DB.nojumi?('نجومي — '+d+' — مثال من الصورة: 03 شعبان 1449'):'—')+'</td><td>'+(DB.umm?('أم القرى — '+d+' — احتياط'):'—')+'</td><td>قارن يدويا من القاعدتين</td></tr>';
+function fillUmm(){
+  var txt=document.getElementById("ummPaste").value.trim();
+  if(!txt){ setStatus("ummStatus","الصق الجواب الخام من مصدر أم القرى أولا. لا أخمنه."); return; }
+  var r=parseUmmPaste(txt);
+  if(r.error){ setStatus("ummStatus","فشل تحليل النص الملصوق: "+r.error+" — لم تحفظ أي بيانات."); return; }
+  DB.umm.map=r.map; DB.umm.mapNext=r.mapNext; DB.umm.downloadedAt=new Date().toISOString().slice(0,10);
+  setStatus("ummStatus","تم حفظ أم القرى من النص الملصوق. السنة الحالية: "+Object.keys(r.map).length+" يوما. السنة التالية: "+Object.keys(r.mapNext).length+" يوما. تاريخ الحفظ: "+DB.umm.downloadedAt+".");
 }
-function clearAll(){DB={sayegh:null,nojumi:null,umm:null}; updateStatus(); document.getElementById('cmpBody').innerHTML='<tr><td colspan="5">تم المسح</td></tr>'; document.getElementById('nextBody').innerHTML='<tr><td colspan="4">تم المسح</td></tr>';}
-updateStatus();
+function clearUmm(){ DB.umm={map:{},mapNext:{},downloadedAt:""}; document.getElementById("ummPaste").value=""; setStatus("ummStatus","قاعدة أم القرى: فارغة."); }
+
+function buildCurrent(){
+  var y=parseInt(document.getElementById("curYear").value||"2026",10);
+  var days=daysOfYear(y);
+  var body=document.getElementById("curBody");
+  var hasAny = Object.keys(DB.sayegh.map).length>0 || Object.keys(DB.nojumi.map).length>0 || Object.keys(DB.umm.map).length>0;
+  if(!hasAny){ body.innerHTML='<tr><td colspan="6">كل القواعد فارغة. عبئها أولا. لا سطر وهمي.</td></tr>'; return; }
+  var html=""; var c1Match=0,c1Diff=0,c1Inc=0; var c2Triple=0,c2SayNoj=0,c2Other=0,c2Inc=0; var compared=0;
+  days.forEach(function(gd){
+    var s=DB.sayegh.map[gd]; var n=DB.nojumi.map[gd]; var u=DB.umm.map[gd];
+    var sH=s?(s.hijri||""): ""; var nH=n?(n.hijri||""): ""; var uH=u?(u.hijri||""): "";
+    var sDisp=sH?esc(sH):(Object.keys(DB.sayegh.map).length===0?"غير موجود — لم تعبأ الصايغ":(s&&s.error?"فشل الجلب":"غير موجود في جواب الصايغ"));
+    var nDisp=nH?esc(nH):(Object.keys(DB.nojumi.map).length===0?"غير موجود — لم تعبأ نجومي":(n&&n.error?"فشل الجلب":"غير موجود في جواب نجومي"));
+    var uDisp=uH?esc(uH):(Object.keys(DB.umm.map).length===0?"غير موجود — لم تعبأ أم القرى":"غير موجود في أم القرى الملصوقة");
+    var r1="", r1Cls="missing";
+    if(sH&&nH){ compared++; if(hijriEqual(sH,nH)){ r1="مطابق"; r1Cls="match"; c1Match++; } else { r1="يختلف"; r1Cls="diff"; c1Diff++; } }
+    else { r1="غير مكتمل"; r1Cls="missing"; c1Inc++; }
+    var r2="", r2Cls="missing";
+    if(sH&&nH&&uH){
+      if(hijriEqual(sH,nH)&&hijriEqual(sH,uH)){ r2="مطابق ثلاثي"; r2Cls="match"; c2Triple++; }
+      else if(hijriEqual(sH,nH)){ r2="الصايغ ونجومي مطابقان، أم القرى تختلف"; r2Cls="diff"; c2SayNoj++; }
+      else if(hijriEqual(sH,uH)){ r2="الصايغ وأم القرى مطابقان، نجومي يختلف"; r2Cls="diff"; c2Other++; }
+      else if(hijriEqual(nH,uH)){ r2="نجومي وأم القرى مطابقان، الصايغ يختلف"; r2Cls="diff"; c2Other++; }
+      else { r2="الثلاثة مختلفة"; r2Cls="diff"; c2Other++; }
+    } else { r2="غير مكتمل"; r2Cls="missing"; c2Inc++; }
+    html+="<tr><td>"+esc(gd)+"</td><td>"+sDisp+"</td><td>"+nDisp+"</td><td>"+uDisp+"</td><td class='"+r1Cls+"'>"+esc(r1)+"</td><td class='"+r2Cls+"'>"+esc(r2)+"</td></tr>";
+  });
+  body.innerHTML=html;
+  document.getElementById("s1").textContent=c1Match+" مطابق / "+c1Diff+" يختلف / "+c1Inc+" غير مكتمل";
+  document.getElementById("s1d").textContent="من "+days.length+" يوما";
+  document.getElementById("s2").textContent=c2Triple+" مطابق ثلاثي / "+c2SayNoj+" صايغ+نجومي فقط / "+c2Other+" أخرى مختلفة / "+c2Inc+" غير مكتمل";
+  document.getElementById("sTotal").textContent=compared+" يوما قورن فيها الصايغ ونجومي";
+}
+function buildNext(){
+  var y=parseInt(document.getElementById("curYear").value||"2026",10)+1;
+  var days=daysOfYear(y);
+  var body=document.getElementById("nextBody");
+  var hasAny = Object.keys(DB.nojumi.mapNext).length>0 || Object.keys(DB.umm.mapNext).length>0;
+  if(!hasAny){ body.innerHTML='<tr><td colspan="4">قاعدتا نجومي السنة التالية وأم القرى فارغتان. عبئهما أولا.</td></tr>'; return; }
+  var html=""; var match=0,diff=0,inc=0;
+  days.forEach(function(gd){
+    var n=DB.nojumi.mapNext[gd]; var u=DB.umm.mapNext[gd];
+    var nH=n?(n.hijri||""): ""; var uH=u?(u.hijri||""): "";
+    var nDisp=nH?esc(nH):(Object.keys(DB.nojumi.mapNext).length===0?"غير موجود — لم تعبأ نجومي":"غير موجود في جواب نجومي");
+    var uDisp=uH?esc(uH):(Object.keys(DB.umm.mapNext).length===0?"غير موجود — لم تعبأ أم القرى":"غير موجود في أم القرى الملصوقة");
+    var r="",cls="missing";
+    if(nH&&uH){ if(hijriEqual(nH,uH)){ r="مطابق"; cls="match"; match++; } else { r="يختلف"; cls="diff"; diff++; } }
+    else { r="غير مكتمل"; cls="missing"; inc++; }
+    html+="<tr><td>"+esc(gd)+"</td><td>"+nDisp+"</td><td>"+uDisp+"</td><td class='"+cls+"'>"+esc(r)+"</td></tr>";
+  });
+  body.innerHTML=html;
+  document.getElementById("nNext").textContent=match+" مطابق / "+diff+" يختلف / "+inc+" غير مكتمل";
+  document.getElementById("nNextTotal").textContent=days.length+" يوما";
+}
 </script>
 </body>
 </html>
