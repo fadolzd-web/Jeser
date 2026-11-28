@@ -127,7 +127,7 @@ pre{white-space:pre-wrap;word-break:break-word;background:#101828;color:#e8eefc;
 
 <section class="card" id="sayeghCard">
 <h2>6 — الصايغ: حسب المدينة</h2>
-<p class="small">نفس المدى اللي فوق: شهر أو سنة. جسر الصايغ: GET /city/{code} + GET /hijri-calendar/{year} لتصحيح السنة فقط.</p>
+<p class="small">نفس المدى اللي فوق: شهر أو سنة. جسر الصايغ: GET /city/{code} + GET /hijri-calendar/{year} لتصحيح السنة فقط. برج الصايغ = trueZodiacName فقط = منازل القمر. الشائع (برج الشمس) لا يستعمل نهائيا.</p>
 <div class="grid">
 <div><label for="sayeghCode">رمز مدينة الصايغ</label><input id="sayeghCode" type="text" value="277"></div>
 <div><label for="sayeghName">اسم مدينة الصايغ</label><input id="sayeghName" type="text" value="" placeholder="مثال: بنت جبيل"></div>
@@ -141,7 +141,7 @@ pre{white-space:pre-wrap;word-break:break-word;background:#101828;color:#e8eefc;
 
 <section class="card" id="compareCard">
 <h2>7 — المقارنة: البرج والتاريخ الهجري</h2>
-<p class="small">تقارن فقط في أيام أحداث النجومي. يوم ما فيه حدث نجومي لا يقارن.</p>
+<p class="small">تقارن فقط في أيام أحداث النجومي. يوم ما فيه حدث نجومي لا يقارن. برج الصايغ هنا = منازل القمر فقط.</p>
 <div class="row no-print">
 <button id="btnCompare" type="button">عرض المقارنة</button>
 </div>
@@ -475,7 +475,7 @@ async function sayegh_fetch(){
         if(!split&&hijriRaw) split=sayegh_parseHijriSplit(hijriRaw+' '+hijriMonthAr+' '+hijriYearRaw, hijriMonthAr, hijriYearRaw);
         if(split&&!split.year&&yearMap[gregDate]){split.year=yearMap[gregDate]; split.full=split.day+' '+split.month_name+' '+split.year;}
         if(!split){skipped++; return;}
-        rows.push({city_code:code, city_name:name, greg_date:gregDate, greg_year:year, greg_month:gm, greg_day:gd, hijri_day:split.day, hijri_month_number:split.month_number, hijri_month_name:split.month_name, hijri_year:split.year, hijri_full:split.full, borj_true:(d.trueZodiacName||'')?String(d.trueZodiacName).trim():null, borj_common:(d.commonZodiacName||'')?String(d.commonZodiacName).trim():null});
+        rows.push({city_code:code, city_name:name, greg_date:gregDate, greg_year:year, greg_month:gm, greg_day:gd, hijri_day:split.day, hijri_month_number:split.month_number, hijri_month_name:split.month_name, hijri_year:split.year, hijri_full:split.full, borj:(d.trueZodiacName||'')?String(d.trueZodiacName).trim():null, borj_true:(d.trueZodiacName||'')?String(d.trueZodiacName).trim():null});
       });
     });
     if(!rows.length){setText('sayeghMeta','الصايغ رجع مدينة بلا أيام صالحة للمدى. لم يحفظ شيء.'); return;}
@@ -516,7 +516,7 @@ function sayegh_compare(){
     const s=sayeghMap[ev.greg_date];
     if(!s) return;
     compared++;
-    const bMatch=(sayegh_normAr(ev.borj)===sayegh_normAr(s.borj_true)||sayegh_normAr(ev.borj)===sayegh_normAr(s.borj_common));
+    const bMatch=(sayegh_normAr(ev.borj)===sayegh_normAr(s.borj)); // صايغ = منازل القمر فقط (trueZodiacName)، الشائع لا يقارن
     if(bMatch) matchedBorj++;
     let hMatch=null;
     if(ev.hijri&&ev.hijri.day!=null&&s.hijri_day!=null){
@@ -532,18 +532,18 @@ function sayegh_compare(){
   if(!compared){html='<p class="small">لا توجد أحداث مشتركة لنفس المدى.</p>';}
   else if(!diffs.length){html='<p style="color:#065f46;font-weight:700">لا اختلافات في الأحداث المقارنة.</p>';}
   else{
-    html='<table style="width:100%;border-collapse:collapse;font-size:13px"><tr><th style="text-align:right">الميلادي</th><th style="text-align:right">هجري الصايغ</th><th style="text-align:right">هجري مع البرج</th><th style="text-align:right">برج الصايغ</th><th style="text-align:right">برج النجومي</th></tr>';
+    html='<table style="width:100%;border-collapse:collapse;font-size:13px"><tr><th style="text-align:right">الميلادي</th><th style="text-align:right">هجري الصايغ</th><th style="text-align:right">هجري مع البرج</th><th style="text-align:right">برج الصايغ (منازل القمر)</th><th style="text-align:right">برج النجومي</th></tr>';
     diffs.forEach(j=>{
-      html+='<tr><td>'+j.ev.greg_date+'</td><td>'+(j.s.hijri_full||'—')+'</td><td>'+(j.ev.hijri?j.ev.hijri.full:'—')+'</td><td>'+([j.s.borj_true, j.s.borj_common].filter(Boolean).join(' / ')||'—')+'</td><td>'+(j.ev.borj||'—')+'</td></tr>';
+      html+='<tr><td>'+j.ev.greg_date+'</td><td>'+(j.s.hijri_full||'—')+'</td><td>'+(j.ev.hijri?j.ev.hijri.full:'—')+'</td><td>'+(j.s.borj||j.s.borj_true||'—')+'</td><td>'+(j.ev.borj||'—')+'</td></tr>';
     });
     html+='</table><p class="small">الاختلافات فقط. المطابق لا يظهر في الجدول.</p>';
   }
   // جدول كامل للمراجعة: أول 30 حدثا
   if(allRows.length){
-    html+='<details style="margin-top:10px"><summary class="small">عرض كل الأحداث المقارنة ('+allRows.length+')</summary><table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:8px"><tr><th style="text-align:right">الميلادي</th><th style="text-align:right">هجري الصايغ</th><th style="text-align:right">هجري النجومي</th><th style="text-align:right">برج الصايغ</th><th style="text-align:right">برج النجومي</th><th style="text-align:right">النتيجة</th></tr>';
+    html+='<details style="margin-top:10px"><summary class="small">عرض كل الأحداث المقارنة ('+allRows.length+')</summary><table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:8px"><tr><th style="text-align:right">الميلادي</th><th style="text-align:right">هجري الصايغ</th><th style="text-align:right">هجري النجومي</th><th style="text-align:right">برج الصايغ (منازل القمر)</th><th style="text-align:right">برج النجومي</th><th style="text-align:right">النتيجة</th></tr>';
     allRows.slice(0,50).forEach(j=>{
       const ok=(j.bMatch&&(j.hMatch!==false));
-      html+='<tr><td>'+j.ev.greg_date+'</td><td>'+(j.s.hijri_full||'—')+'</td><td>'+(j.ev.hijri?j.ev.hijri.full:'—')+'</td><td>'+([j.s.borj_true, j.s.borj_common].filter(Boolean).join(' / ')||'—')+'</td><td>'+(j.ev.borj||'—')+'</td><td>'+(ok?'مطابق':'مختلف')+'</td></tr>';
+      html+='<tr><td>'+j.ev.greg_date+'</td><td>'+(j.s.hijri_full||'—')+'</td><td>'+(j.ev.hijri?j.ev.hijri.full:'—')+'</td><td>'+(j.s.borj||j.s.borj_true||'—')+'</td><td>'+(j.ev.borj||'—')+'</td><td>'+(ok?'مطابق':'مختلف')+'</td></tr>';
     });
     html+='</table></details>';
   }
