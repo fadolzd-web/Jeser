@@ -470,7 +470,7 @@ async function sayegh_fetch(){
         if(gregDate<range.start||gregDate>range.end) return;
         const hijriRaw=(d.hijriDate!=null?String(d.hijriDate).trim():'');
         const hijriMonthAr=(d.hijriMonthAr!=null?String(d.hijriMonthAr).trim():(d.hijriMonth!=null?String(d.hijriMonth).trim():''));
-        const hijriYearRaw=(d.hijriYear!=null?String(d.hijriYear).trim():(d.hijriYearAr!=null?String(d.hijriYearAr).trim():(d.hijriYearEn!=null?String(d.hijriYearEn).trim():''));
+        const hijriYearRaw=(d.hijriYear!=null?String(d.hijriYear).trim():(d.hijriYearAr!=null?String(d.hijriYearAr).trim():(d.hijriYearEn!=null?String(d.hijriYearEn).trim():'')));
         let split=sayegh_parseHijriSplit(hijriRaw, hijriMonthAr, hijriYearRaw);
         if(!split&&hijriRaw) split=sayegh_parseHijriSplit(hijriRaw+' '+hijriMonthAr+' '+hijriYearRaw, hijriMonthAr, hijriYearRaw);
         if(split&&!split.year&&yearMap[gregDate]){split.year=yearMap[gregDate]; split.full=split.day+' '+split.month_name+' '+split.year;}
