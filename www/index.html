@@ -3,574 +3,217 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>التقويم الشامل — الأبراج شهر وسنة فقط</title>
+<title>مقارنة الهلال - ناسا مباشرة DE441</title>
 <style>
-*{box-sizing:border-box}
-body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f6f5f1;color:#1a1a1a;margin:0;padding:0}
-header{background:#101828;color:#fff;padding:18px 16px}
-header h1{margin:0;font-size:20px}
-header p{margin:6px 0 0;color:#cbd5e1;font-size:13px}
-main{max-width:980px;margin:0 auto;padding:16px}
-.card{background:#fff;border:1px solid #e5e0d5;border-radius:14px;padding:14px;margin:12px 0}
-h2{margin:0 0 10px;font-size:17px}
-label{display:block;font-size:13px;color:#444;margin:0 0 4px}
-input,select{width:100%;padding:10px;border:1px solid #ddd;border-radius:10px;font-size:15px;background:#fff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:640px){.grid{grid-template-columns:1fr}}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-button{border:0;border-radius:10px;padding:11px 16px;font-size:15px;cursor:pointer;background:#101828;color:#fff}
-button.ghost{background:#eee;color:#222}
-button.scorpio{background:#c9a227;color:#111}
-button:disabled{opacity:.6;cursor:wait}
-.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12.5px;background:#eee}
-.badge.wait{background:#eee;color:#555}
-.badge.run{background:#fff3cd;color:#6b5900}
-.badge.ok{background:#d1fae5;color:#065f46}
-.badge.fail{background:#fee2e2;color:#991b1b}
-.meta{font-size:13px;color:#555;background:#f6f5f1;border-radius:10px;padding:10px 12px}
-.note{font-size:13px;color:#5a4a1a;background:#fff8d6;border:1px solid #e8d9a0;border-radius:10px;padding:10px 12px}
-.small{font-size:12.5px;color:#666}
-pre{white-space:pre-wrap;word-break:break-word;background:#101828;color:#e8eefc;border-radius:10px;padding:12px;font-size:12.5px;max-height:320px;overflow:auto;direction:ltr;text-align:left}
-.render{border:1px solid #e5e0d5;border-radius:12px;padding:12px;background:#fff;min-height:60px}
-.moon-card{border:1px solid #e5e0d5;border-radius:12px;padding:12px;margin:10px 0;background:#fffdf8}
-.moon-card.is-scorpio{background:#fff8d6;border-color:#c9a227}
-.moon-card.hidden{display:none}
-.search-results ul{list-style:none;margin:0;padding:0}
-.search-results ul li{padding:10px 12px;border-bottom:1px solid #eee;cursor:pointer}
-.search-results ul li:hover{background:#fbf8ef}
-.check{display:flex;gap:6px;align-items:center;font-size:13px}
-.check input{width:auto}
-.modebar{display:flex;gap:8px}
-.modebar button{flex:1}
-.modebar button.active{outline:2px solid #c9a227}
-@media print{header,.no-print{display:none!important}main{max-width:100%}.card{border:0}}
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,Arial;background:#0b1220;color:#fff;padding:14px;line-height:1.7}
+h1{font-size:20px;margin:0 0 4px} p.sub{color:#9aa7bd;font-size:13px;margin:0 0 14px}
+.card{background:#151f33;border:1px solid #26324f;border-radius:14px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:13px;color:#cbd5e1;margin:10px 0 6px}
+select,input{width:100%;padding:12px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:15px}
+.row{display:flex;gap:10px} .row>div{flex:1}
+button{width:100%;padding:12px;border:0;border-radius:10px;background:#22c55e;color:#000;font-weight:800;font-size:15px;cursor:pointer;margin-top:10px}
+button.small{padding:8px;font-size:13px;background:#334155;color:#fff;margin-top:6px}
+button:disabled{opacity:.6}
+.err{background:#7f1d1d;border:1px solid #ef4444;border-radius:12px;padding:12px;display:none;margin-top:12px}
+.ok{background:#0f2a1a;border:1px solid #22c55e;border-radius:12px;padding:10px;display:none;margin-top:12px;font-size:13px}
+pre{background:#020617;border-radius:10px;padding:10px;white-space:pre-wrap;word-break:break-word;font-size:11px;max-height:280px;overflow:auto}
+a{color:#7dd3fc;word-break:break-all;font-size:12px}
+.muted{color:#94a3b8;font-size:12px}
+h2{font-size:17px;margin:14px 0 8px;border-bottom:1px solid #334155;padding-bottom:6px}
+h3{font-size:15px;margin:12px 0 4px}
+.item{background:#1e293b;border-radius:12px;padding:12px;margin-bottom:10px}
+.item b{font-size:16px}
+.vals{display:flex;gap:10px;margin-top:8px} .vals>div{flex:1;background:#0f172a;border-radius:10px;padding:10px} .vals small{color:#94a3b8;display:block;font-size:12px} .vals b{font-size:15px}
+.explain{font-size:13px;color:#cbd5e1;margin-top:8px;background:#0b1220;border-radius:10px;padding:10px}
+.explain b{color:#fff}
+.resList button{display:block;width:100%;text-align:right;background:#1e293b;color:#fff;border:1px solid #334155;margin-top:6px;padding:10px;border-radius:10px}
 </style>
 </head>
 <body>
-<header>
-<h1>التقويم الشامل — الأبراج شهر وسنة فقط</h1>
-<p>جسر القمر إلى النجومي. نعرض ما يرجع من الخادم فقط. بلا حساب فلكي محلي وبلا أرقام مخترعة.</p><p style="background:#d1fae5;color:#065f46;padding:8px 10px;border-radius:8px;margin:8px 0 0;font-size:13px">نسخة جديدة — شهر وسنة فقط — إذا ما شفت هالسطر، أنت فاتح الملف القديم.</p>
-</header>
-<main>
+<h1>🌙 مقارنة الهلال بين مدينتين - ناسا مباشرة DE441</h1>
+<p class="sub">اكتب اسم أي مدينة في العالم. جميع البيانات من ناسا مباشرة، ولا توجد بيانات وهمية. عند فشل أي طلب، تظهر رسالة فشل ولا تظهر أية أرقام.</p>
 
-<section class="card">
-<h2>1 — المكان</h2>
-<label for="inpCityName">اسم المدينة</label>
-<div class="row no-print">
-<input id="inpCityName" type="text" placeholder="ابحث عن مدينة" style="flex:1">
-<button id="btnSearchCity" type="button">بحث</button>
+<div class="card">
+<h2>مدينة الرؤية</h2>
+<label>اكتب اسم المدينة - أي مدينة في العالم</label>
+<input id="searchR" placeholder="مثال: بغداد، طهران، بكين...">
+<button class="small" onclick="searchCity('R')">البحث عن المدينة</button>
+<div id="resR" class="resList"></div>
+<div class="row"><div><label>خط الطول Lon</label><input id="lonR" value="44.36"></div><div><label>خط العرض Lat</label><input id="latR" value="33.31"></div><div><label>الارتفاع m</label><input id="altR" value="0"></div></div>
+<div class="muted" id="nameR">المدينة الحالية: بغداد</div>
 </div>
-<div class="search-results" id="searchResults"><ul id="searchList"></ul></div>
-<div class="small" id="cityLoader" style="display:none">جارٍ البحث…</div>
-<div class="grid" style="margin-top:10px">
-<div><label for="latInput">خط العرض lat</label><input id="latInput" type="text" value="32"></div>
-<div><label for="lngInput">خط الطول lng</label><input id="lngInput" type="text" value="44.33"></div>
-</div>
-<div class="meta" id="locMeta" style="margin-top:10px">المدينة: غير محددة.</div>
-</section>
 
-<section class="card">
-<h2>2 — النمط: شهر أو سنة</h2>
-<div class="modebar no-print" id="modeBar">
-<button type="button" data-mode="month" class="active">شهر واحد</button>
-<button type="button" data-mode="year">سنة كاملة</button>
+<div class="card">
+<h2>مدينة السكن</h2>
+<label>اكتب اسم المدينة - أي مدينة في العالم</label>
+<input id="searchS" placeholder="مثال: بيروت، لندن، نيويورك...">
+<button class="small" onclick="searchCity('S')">البحث عن المدينة</button>
+<div id="resS" class="resList"></div>
+<div class="row"><div><label>خط الطول Lon</label><input id="lonS" value="35.5"></div><div><label>خط العرض Lat</label><input id="latS" value="33.9"></div><div><label>الارتفاع m</label><input id="altS" value="0"></div></div>
+<div class="muted" id="nameS">المدينة الحالية: بيروت</div>
+<label>تاريخ المساء الذي تريد المقارنة فيه</label><input type="date" id="date">
+<button id="btn" onclick="compareCities()">المقارنة بين المدينتين من ناسا</button>
+<div id="loading" class="muted" style="display:none;margin-top:10px">...</div>
+<div id="err" class="err"></div><div id="ok" class="ok"></div>
 </div>
-<div class="grid" style="margin-top:10px">
-<div><label for="yearInput">السنة</label><input id="yearInput" type="text" value="2026"></div>
-<div id="monthBox"><label for="monthInput">الشهر (1 - 12)</label><input id="monthInput" type="text" value="11"></div>
-</div>
-<div class="meta" id="rangeMeta" style="margin-top:10px">المدى: 2026/11/01 إلى 2026/11/30</div>
-<p class="small">الشهر أو السنة يُحوَّلان إلى تاريخ بداية ونهاية فقط، ثم تُرسل جلبة وحدة إلى الخادم.</p>
-</section>
 
-<section class="card">
-<h2>3 — خيارات العرض</h2>
-<div class="grid">
-<div><label for="borjFilter">مرشح البرج — اتركه فارغاً للكل</label><input id="borjFilter" type="text" value="" placeholder="فارغ = كل الأبراج"></div>
-<div><label for="dstSel">التوقيت الصيفي</label><select id="dstSel"><option value="false" selected>معطل</option><option value="true">مفعّل</option></select></div>
-<div><label for="lunarMonthDisplay">عرض الشهر القمري</label><select id="lunarMonthDisplay"><option value="0" selected>اسم الشهر</option><option value="1">رقم الشهر</option></select></div>
-<div><label for="hijriAdjustment">تعديل هجري — اتركه فارغاً إن لم تعرفه</label><input id="hijriAdjustment" type="text" value="" placeholder="فارغ = 0"></div>
+<div id="results" style="display:none">
+<div class="card">
+<h2>1 - الاقتران المركزي - لحظة واحدة لكل الأرض</h2>
+<div class="item"><b id="v_conjAll">-</b><div class="muted" id="v_conjUTC">-</div>
+<div class="explain"><b>ماذا يعني؟</b> لحظة تساوي خط طول الشمس وخط طول القمر، أي المحاق، وولادة الهلال. قبل هذه اللحظة لا يوجد هلال إطلاقا.<br><b>لماذا هو مهم؟</b> هو الصفر الذي يبدأ بعده عمر الهلال.<br><b>كيف يُحسب؟</b> بالبحث عن أصغر استطالة بمركز الأرض (جيوسنتريك) بدقة دقيقة، لا لكل مدينة على حدة، لأن الاقتران لحظة واحدة لكل الأرض.<br><b>لماذا لا يُطرح؟</b> لا يوجد فارق، فالاقتران واحد للمدينتين.</div></div>
 </div>
-<div class="row" style="margin-top:10px">
-<label class="check"><input type="checkbox" id="showShamsi"> إظهار شمسي</label>
-<label class="check"><input type="checkbox" id="showQamari" checked> إظهار قمري</label>
-<label class="check"><input type="checkbox" id="showGregorian" checked> إظهار ميلادي</label>
-<label class="check"><input type="checkbox" id="solarMonthDisplay"> عرض الشهر الشمسي</label>
-</div>
-</section>
 
-<section class="card">
-<h2>4 — الجسر: جلبة وحدة</h2>
-<p><span class="badge wait" id="st1">1 — المنطقة الزمنية: بانتظار</span> <span class="badge wait" id="st2">2 — الأبراج: بانتظار</span></p>
-<div class="meta" id="bridgeMeta">لم يتم التشغيل بعد. عند التشغيل، يمشي الجسر: المنطقة الزمنية ← الأبراج للمدى كله بجلبة وحدة.</div>
-<div class="note" style="margin-top:10px">القاعدة: لا حساب محلي. فرق التوقيت والساعة يأتيان من الخادم فقط.</div>
-<div class="row no-print" style="margin-top:12px">
-<button id="btnFetch" type="button">جلب الأبراج — جلبة وحدة</button>
-<button id="btnClear" type="button" class="ghost">مسح</button>
+<div class="card">
+<h2>2 - معلومات الموقع</h2>
+<div class="item"><h3>خط العرض</h3><div class="vals"><div><small>مدينة الرؤية</small><b id="t_latR">-</b></div><div><small>مدينة السكن</small><b id="t_latS">-</b></div><div><small>الفارق</small><b id="t_latD">-</b></div></div><div class="explain"><b>ماذا يعني؟</b> بُعد المدينة عن خط الاستواء شمالا أو جنوبا. وهو يحدد الفصول وطول الليل.<br><b>الفارق:</b> القيمة المطلقة، من دون إشارة. ست درجات تعني ست درجات فارقا.</div></div>
+<div class="item"><h3>خط الطول</h3><div class="vals"><div><small>مدينة الرؤية</small><b id="t_lonR">-</b></div><div><small>مدينة السكن</small><b id="t_lonS">-</b></div><div><small>الفارق</small><b id="t_lonD">-</b></div></div><div class="explain"><b>ماذا يعني؟</b> بُعد المدينة عن غرينتش شرقا أو غربا. وهو يحدد توقيت الغروب.<br><b>الفارق:</b> فارق بالدرجات، وكل خمس عشرة درجة تقريبا ساعة فارق في التوقيت.</div></div>
 </div>
-</section>
 
-<section class="card">
-<h2>5 — جدول القمر في الأبراج</h2>
-<div class="row no-print">
-<button class="scorpio" id="btnScorpio" type="button">القمر في العقرب فقط — <span id="scorpioCount">0</span></button>
-<button class="ghost" id="btnShowAll" type="button">كل الأيام</button>
-<button class="ghost" id="btnWord" type="button">تصدير Word</button>
-<button class="ghost" id="btnPdf" type="button">تصدير PDF</button>
-<button class="ghost" id="btnPrint" type="button">طباعة</button>
+<div class="card">
+<h2>3 - غروب الشمس - لحظة الرصد</h2>
+<div class="item"><div class="vals"><div><small>مدينة الرؤية</small><b id="t_sunsetR">-</b><div class="muted" id="t_sunsetRutc">-</div></div><div><small>مدينة السكن</small><b id="t_sunsetS">-</b><div class="muted" id="t_sunsetSutc">-</div></div><div><small>الفارق (بـ UTC)</small><b id="t_sunsetD">-</b></div></div><div class="explain"><b>ماذا يعني؟</b> لحظة نزول قرص الشمس تحت الأفق. جميع حسابات الهلال تُجرى في هذه اللحظة.<br><b>لماذا يُحسب الفارق بـ UTC؟</b> لأن التوقيت المحلي يختلف بين المدينتين، وطرح التوقيت المحلي يعطي رقما غير صحيح. الفارق الصحيح هو فارق لحظة الغروب بالزمن العالمي UTC.</div></div>
 </div>
-<p class="small no-print">زر العقرب مرشّح فقط. لا يحسب شيئاً جديداً، بل يظهر البطاقات التي رجعت من الخادم وفيها برج العقرب.</p>
-<div class="render" id="renderMoon">لم يتم الجلب بعد.</div>
-<details style="margin-top:10px"><summary class="small">الطلب المرسل والرد الخام — للتحقق</summary><pre id="debugMoon">—</pre></details>
-</section>
 
+<div class="card">
+<h2>4 - بيانات الهلال عند غروب الشمس</h2>
 
-<section class="card" id="sayeghCard">
-<h2>6 — الصايغ: حسب المدينة</h2>
-<p class="small">نفس المدى اللي فوق: شهر أو سنة. جسر الصايغ: GET /city/{code} + GET /hijri-calendar/{year} لتصحيح السنة فقط + GET /moon/zod للبرج. برج الصايغ = moon/zod حقل 3 فقط. الشائع (برج الشمس) لا يستعمل نهائيا.</p>
-<div class="grid">
-<div><label for="sayeghCode">رمز مدينة الصايغ</label><input id="sayeghCode" type="text" value="277"></div>
-<div><label for="sayeghName">اسم مدينة الصايغ</label><input id="sayeghName" type="text" value="" placeholder="مثال: بنت جبيل"></div>
+<div class="item"><h3>ارتفاع الهلال عن الأفق</h3><div class="vals"><div><small>مدينة الرؤية</small><b id="t_elR">-</b></div><div><small>مدينة السكن</small><b id="t_elS">-</b></div><div><small>الفارق</small><b id="t_elD">-</b></div></div><div class="explain"><b>ماذا يعني؟</b> الزاوية العمودية بين الهلال والأفق. الصفر يعني على الأفق، والسالب يعني تحت الأفق، والعشرون تعني مرتفعا.<br><b>لماذا هو مهم؟</b> كلما كان أعلى، كان أوضح وأقل تأثرا بالغبار والغيوم القريبة من الأفق.<br><b>كيف يُحسب؟</b> الارتفاع EL من ناسا عند لحظة غروب الشمس.</div></div>
+
+<div class="item"><h3>موقع الهلال</h3><div class="vals"><div><small>مدينة الرؤية</small><b id="t_azR">-</b></div><div><small>مدينة السكن</small><b id="t_azS">-</b></div><div><small>الفارق</small><b id="t_azD">-</b></div></div><div class="explain"><b>ماذا يعني؟</b> السمت AZ، الزاوية الأفقية من الشمال: الصفر شمال، والتسعون شرق، والمئة والثمانون جنوب، والمئتان والسبعون غرب. وهو يبين أين ينظر الراصد في السماء.<br><b>كيف يُحسب؟</b> السمت AZ من ناسا عند الغروب.</div></div>
+
+<div class="item"><h3>اكتساب الهلال للنور</h3><div class="vals"><div><small>مدينة الرؤية</small><b id="t_illR">-</b></div><div><small>مدينة السكن</small><b id="t_illS">-</b></div><div><small>الفارق</small><b>— لا يُطرح</b></div></div><div class="explain"><b>ماذا يعني؟</b> نسبة الجزء المضيء من قرص القمر. الصفر بالمئة عند المحاق، والمئة بالمئة عند البدر.<br><b>لماذا لا يُطرح؟</b> القيمتان في وقتين مختلفين (غروبان مختلفان)، والفارق بينهما ليس فارقا حقيقيا في اللحظة نفسها، بل هو فارق ناتج عن اختلاف وقت الغروب. لذلك لا يُطرح هذا البند.</div></div>
+
+<div class="item"><h3>غروب الهلال</h3><div class="vals"><div><small>مدينة الرؤية</small><b id="t_moonsetR">-</b><div class="muted" id="t_moonsetRutc">-</div></div><div><small>مدينة السكن</small><b id="t_moonsetS">-</b><div class="muted" id="t_moonsetSutc">-</div></div><div><small>الفارق (بـ UTC)</small><b id="t_moonsetD">-</b></div></div><div class="explain"><b>ماذا يعني؟</b> وقت نزول الهلال تحت الأفق. إذا غرب قبل الشمس، لا يمكن رؤيته.<br><b>كيف يُحسب؟</b> بمسح ارتفاع القمر كل خمس دقائق بعد الغروب حتى يعبر الصفر.</div></div>
+
+<div class="item"><h3>عمر الهلال</h3><div class="vals"><div><small>مدينة الرؤية</small><b id="t_ageR">-</b></div><div><small>مدينة السكن</small><b id="t_ageS">-</b></div><div><small>الفارق</small><b id="t_ageD">-</b></div></div><div class="explain"><b>ماذا يعني؟</b> الوقت من الاقتران إلى غروب الشمس. كلما كان أكبر، كان الهلال أكبر وأسطع.<br><b>كيف يُحسب؟</b> غروب الشمس ناقص وقت الاقتران. والفارق بين المدينتين هو نفسه فارق غروب الشمس.</div></div>
+
+<div class="item"><h3>موقع الشمس</h3><div class="vals"><div><small>مدينة الرؤية</small><b id="t_sunazR">-</b></div><div><small>مدينة السكن</small><b id="t_sunazS">-</b></div><div><small>الفارق</small><b id="t_sunazD">-</b></div></div><div class="explain"><b>ماذا يعني؟</b> سمت الشمس AZ عند الغروب، أي أين غربت الشمس بالضبط.<br><b>كيف يُحسب؟</b> سمت الشمس AZ من ناسا في لحظة الغروب نفسها.</div></div>
+
+<div class="item"><h3>الاختلاف بين موقع الشمس والقمر</h3><div class="vals"><div><small>مدينة الرؤية</small><b id="t_azdifR">-</b></div><div><small>مدينة السكن</small><b id="t_azdifS">-</b></div><div><small>الفارق</small><b id="t_azdifD">-</b></div></div><div class="explain"><b>ماذا يعني؟</b> فارق السمت فقط: |AZ الشمس - AZ القمر|. وهو المسافة الأفقية بينهما.<br><b>تنبيه:</b> هذا فارق أفقي فقط، والزاوية الكاملة في البند التالي أشمل منه.</div></div>
+
+<div class="item"><h3>الزاوية بين الشمس والقمر</h3><div class="vals"><div><small>مدينة الرؤية</small><b id="t_elongR">-</b></div><div><small>مدينة السكن</small><b id="t_elongS">-</b></div><div><small>الفارق</small><b id="t_elongD">-</b></div></div><div class="explain"><b>ماذا يعني؟</b> الاستطالة، الزاوية الكاملة في السماء بين الشمس والقمر، وتشمل فارق الارتفاع وفارق السمت.<br><b>لماذا هي مهمة؟</b> هي المعيار الأساسي. إذا كانت صغيرة، كان الهلال قريبا من الشمس وصعبا. وإذا كانت كبيرة، كان الهلال أبعد وأوضح.<br><b>كيف تُحسب؟</b> S-O-T من ناسا.</div></div>
+
+<div class="item"><h3>مدة بقاء الهلال بعد غروب الشمس</h3><div class="vals"><div><small>مدينة الرؤية</small><b id="t_stayR">-</b></div><div><small>مدينة السكن</small><b id="t_stayS">-</b></div><div><small>الفارق</small><b id="t_stayD">-</b></div></div><div class="explain"><b>ماذا يعني؟</b> غروب الهلال ناقص غروب الشمس. وهو الوقت الذي يبقى فيه الهلال فوق الأفق بعد غياب الشمس.<br><b>لماذا هو مهم؟</b> كلما كانت المدة أطول، كان الوقت المتاح للرؤية أطول قبل أن يغيب الهلال.</div></div>
 </div>
-<div class="row no-print" style="margin-top:12px">
-<button id="btnSayegh" type="button">جلب الصايغ لنفس المدى</button>
-</div>
-<div class="meta" id="sayeghMeta" style="margin-top:10px">لم يتم الجلب بعد.</div>
-<details style="margin-top:10px"><summary class="small">الطلب المرسل — للتحقق</summary><pre id="debugSayegh">—</pre></details>
-</section>
 
-<section class="card" id="compareCard">
-<h2>7 — المقارنة: البرج والتاريخ الهجري</h2>
-<p class="small">تقارن فقط في أيام أحداث النجومي. يوم ما فيه حدث نجومي لا يقارن. برج الصايغ هنا = منازل القمر فقط.</p>
-<div class="row no-print">
-<button id="btnCompare" type="button">عرض المقارنة</button>
+<div class="card">
+<h2>5 - تفاصيل إضافية</h2>
+<div class="item"><h3>المسافة بين الأرض والقمر</h3><div class="vals"><div><small>مدينة الرؤية</small><b id="t_rangeR">-</b></div><div><small>مدينة السكن</small><b id="t_rangeS">-</b></div><div><small>الفارق</small><b>— لا يُطرح</b></div></div><div class="explain"><b>ماذا يعني؟</b> بُعد القمر عن الأرض، بين 356 ألف و 406 آلاف كلم. كلما كان أقرب، كان أكبر وأسطع.<br><b>لماذا لا يُطرح؟</b> القيمتان في وقتين مختلفين، والفارق ليس فارقا حقيقيا.</div></div>
+<div class="item"><h3>القطر الزاوي للقمر</h3><div class="vals"><div><small>مدينة الرؤية</small><b id="t_diamR">-</b></div><div><small>مدينة السكن</small><b id="t_diamS">-</b></div><div><small>الفارق</small><b>— لا يُطرح</b></div></div><div class="explain"><b>ماذا يعني؟</b> حجم القمر في السماء بالدرجات، حوالي نصف درجة. وهو يحدد حجمه الظاهري.</div></div>
+<div class="item"><h3>القدر الظاهري للقمر</h3><div class="vals"><div><small>مدينة الرؤية</small><b id="t_magR">-</b></div><div><small>مدينة السكن</small><b id="t_magS">-</b></div><div><small>الفارق</small><b>— لا يُطرح</b></div></div><div class="explain"><b>ماذا يعني؟</b> سطوع القمر. الرقم الأصغر يعني أسطع. البدر حوالي -12.7، والهلال حوالي -6 إلى -8.</div></div>
+<div class="muted" id="meta" style="margin-top:10px"></div>
+<div style="margin-top:8px"><a id="link" href="#" target="_blank">رابط ناسا المستعمل</a></div>
 </div>
-<div class="meta" id="compareMeta" style="margin-top:10px">لم يتم العرض بعد. اجلب النجومي والصايغ لنفس المدى أولا.</div>
-<div class="render" id="compareRender">لم يتم العرض بعد.</div>
-</section>
+</div>
 
-</main>
+<div class="card"><b>الناتج الخام من ناسا (للتحقق)</b><pre id="raw">لم يُطلب شيء بعد.</pre></div>
+
 <script>
-const URL_TZ='https://arabic.nojumi.org/Default.aspx/TimeZoneData';
-const URL_MOON='https://arabic.nojumi.org/webpages/Events.aspx/MoonInBorjs';
-const URL_SEARCH='https://arabic.nojumi.org/webpages/Events.aspx/SearchCity';
-const URL_PDF='https://arabic.nojumi.org/WebPages/ExportHandler.ashx';
-let state={tc:null,zoneName:null,formatted:null,year:null,month:null,day:null,hour:null,minute:null,second:null,gmtOffset:null,dst:null,lat:32,lng:44.33};
-let currentMode='month';
-let scorpioOnly=false;
-function setBadge(id,t,cls){const el=document.getElementById(id);el.textContent=t;el.className='badge '+cls;}
-function setText(id,v){document.getElementById(id).textContent=v;}
-function setHTML(id,v){document.getElementById(id).innerHTML=v;}
-function pad2(n){return String(n).padStart(2,'0');}
-async function postWeb(url,payload){
-  const res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json; charset=utf-8'},body:JSON.stringify(payload)});
-  const text=await res.text(); let json=null; try{json=JSON.parse(text);}catch(e){}
-  return {status:res.status,ok:res.ok,text,json};
-}
-function parseFormatted(f){
-  const datePart=String(f).substr(0,10); const timePart=String(f).substr(11);
-  return {datePart,timePart,year:datePart.substr(0,4),month:datePart.substr(5,2),day:datePart.substr(8,2),hour:String(timePart).split(':')[0]||'',minute:String(timePart).split(':')[1]||'',second:String(timePart).split(':')[2]||''};
-}
-function buildRange(){
-  const year=parseInt(document.getElementById('yearInput').value.trim(),10);
-  const month=parseInt(document.getElementById('monthInput').value.trim(),10);
-  if(!year){return null;}
-  if(currentMode==='month'){
-    if(!month||month<1||month>12){return null;}
-    // جدول الموقع setCurrdateInDropdown — ميلادي/عربي: 31/30/28 ثابت، شباط دائماً 28 حتى بالكبيسة
-    let dim;
-    if(month===1||month===3||month===5||month===7||month===8||month===10||month===12){dim=31;}
-    else if(month===4||month===6||month===9||month===11){dim=30;}
-    else{dim=28;}
-    const s=year+'/'+pad2(month)+'/01';
-    const e=year+'/'+pad2(month)+'/'+pad2(dim);
-    return {start:s,end:e};
-  }
-  return {start:year+'/01/01',end:year+'/12/31'};
-}
-function refreshRangeMeta(){
-  const r=buildRange();
-  if(!r){setText('rangeMeta','المدى: سنة أو شهر غير صالح.');return;}
-  setText('rangeMeta','المدى: '+r.start+' إلى '+r.end+' | جلبة وحدة واحدة.');
-}
-document.getElementById('yearInput').addEventListener('input',refreshRangeMeta);
-document.getElementById('monthInput').addEventListener('input',refreshRangeMeta);
-document.querySelectorAll('#modeBar button').forEach(b=>{
-  b.addEventListener('click',()=>{
-    document.querySelectorAll('#modeBar button').forEach(x=>x.classList.remove('active'));
-    b.classList.add('active');
-    currentMode=b.dataset.mode;
-    document.getElementById('monthBox').style.display=(currentMode==='month'?'':'none');
-    refreshRangeMeta();
-  });
-});
-async function step1(){
-  setBadge('st1','1 — المنطقة الزمنية: جارٍ…','run');
-  const lat=parseFloat(document.getElementById('latInput').value.trim());
-  const lng=parseFloat(document.getElementById('lngInput').value.trim());
-  if(isNaN(lat)||isNaN(lng)){setBadge('st1','1 — فشل: إحداثيات ناقصة','fail');return false;}
-  state.lat=lat; state.lng=lng;
+(function(){var d=new Date();document.getElementById('date').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');})();
+function pad(n){return String(n).padStart(2,'0');}
+function fmtUTC(dt){return dt.getUTCFullYear()+'-'+pad(dt.getUTCMonth()+1)+'-'+pad(dt.getUTCDate())+' '+pad(dt.getUTCHours())+':'+pad(dt.getUTCMinutes());}
+function fmtCityTime(dt,lon){var off=Math.round(lon/15);var t=new Date(dt.getTime()+off*3600*1000);return pad(t.getUTCHours())+':'+pad(t.getUTCMinutes())+' (UTC'+(off>=0?'+':'')+off+')';}
+function degMin(v){var a=Math.abs(v);var d=Math.floor(a);var m=Math.round((a-d)*60);if(m===60){d++;m=0;}return (v<0?'- ':'')+d+' درجة و '+m+' دقيقة';}
+async function searchCity(which){
+  var q=document.getElementById(which==='R'?'searchR':'searchS').value.trim();
+  if(!q){alert('اكتب اسم المدينة');return;}
+  var box=document.getElementById(which==='R'?'resR':'resS');box.innerHTML='جارٍ البحث...';
   try{
-    const r=await postWeb(URL_TZ,{lat:lat,lng:lng});
-    if(!r.ok){setBadge('st1','1 — فشل: HTTP '+r.status,'fail');setText('bridgeMeta','الخادم لم يرجع بيانات المنطقة الزمنية. لم يتم عرض أي رقم مخترع.');return false;}
-    const d=r.json&&r.json.d; if(!d){setBadge('st1','1 — فشل: لا يوجد result.d','fail');return false;}
-    let p; try{p=JSON.parse(d);}catch(e){setBadge('st1','1 — فشل: result.d ليس JSON','fail');return false;}
-    if(p.status!=='OK'){setBadge('st1','1 — فشل: status ليس OK','fail');return false;}
-    let tc=p.gmtOffset/3600; let dstFromServer=false;
-    // كما في GetDateTimeInLocation: zoneEnd null = بلا صيفي، dst True = صيفي و tc ناقص 1
-    if(p.zoneEnd===null||p.zoneEnd===undefined){dstFromServer=false;}
-    else if(p.dst==='True'||p.dst===true){dstFromServer=true; tc=tc-1;}
-    const pt=parseFormatted(p.formatted||'');
-    state={...state,tc:String(tc),zoneName:p.zoneName||'',formatted:p.formatted||'',year:pt.year,month:pt.month,day:pt.day,hour:pt.hour,minute:pt.minute,second:pt.second,gmtOffset:p.gmtOffset,dst:dstFromServer};
-    document.getElementById('dstSel').value=dstFromServer?'true':'false';
-    setBadge('st1','1 — نجاح من الخادم','ok');
-    setText('locMeta','المنطقة: '+(state.zoneName||'—')+' | فرق التوقيت tc = '+state.tc+' | التوقيت الصيفي dst من الخادم = '+dstFromServer+' | التاريخ من الخادم = '+pt.datePart+' | الوقت من الخادم = '+pt.timePart+' | خط العرض = '+lat+' | خط الطول = '+lng);
-    return true;
-  }catch(e){setBadge('st1','1 — فشل: تعذّر الاتصال','fail');setText('bridgeMeta','تعذّر الاتصال. '+e.message);return false;}
+    var res=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=5&q='+encodeURIComponent(q));
+    var arr=await res.json();
+    if(!arr||arr.length===0){box.innerHTML='لم يتم العثور على مدينة بهذا الاسم، حاول باسم آخر أو أدخل خط الطول والعرض يدويا.';return;}
+    box.innerHTML='';
+    arr.forEach(function(it){var b=document.createElement('button');b.textContent=it.display_name+'  ('+parseFloat(it.lat).toFixed(4)+', '+parseFloat(it.lon).toFixed(4)+')';b.onclick=function(){document.getElementById(which==='R'?'lonR':'lonS').value=parseFloat(it.lon).toFixed(4);document.getElementById(which==='R'?'latR':'latS').value=parseFloat(it.lat).toFixed(4);document.getElementById(which==='R'?'nameR':'nameS').textContent='المدينة الحالية: '+it.display_name;box.innerHTML='تم الاختيار';};box.appendChild(b);});
+  }catch(e){box.innerHTML='فشل البحث عن المدينة - حاول مرة أخرى أو أدخل الإحداثيات يدويا.';}
 }
-function isScorpioCard(card){
-  const t=card.textContent||'';
-  return t.includes('العقرب')||t.includes('Scorpio')||t.includes('عقرب');
+function parseBlock(txt){var s=txt.indexOf('$$SOE');var e=txt.indexOf('$$EOE');if(s===-1||e===-1)return [];var block=txt.slice(s+5,e).trim();var lines=block.split('\n').map(function(l){return l.trim();}).filter(function(l){return l.length>0;});var out=[];lines.forEach(function(line){var parts=line.split(',').map(function(x){return x.trim();});var dateStr=parts[0];var nums=[];parts.forEach(function(p){if(p===''||p==='m'||p==='*'||p==='x')return;if(/[A-Za-z]{2,}/.test(p))return;var v=parseFloat(p);if(!isNaN(v)&&/^-?\d/.test(p))nums.push(v);});var dt=null;try{var m=dateStr.match(/(\d{4})-(\w{3})-(\d{2})\s+(\d{2}):(\d{2})/);if(m){var months={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};dt=new Date(Date.UTC(parseInt(m[1]),months[m[2]],parseInt(m[3]),parseInt(m[4]),parseInt(m[5])));}}catch(e){}out.push({dateStr:dateStr,dt:dt,nums:nums,raw:line});});return out;}
+async function fetchHorizons(lon,lat,alt,command,startUTC,stopUTC,step,quantities,center){var c=center||'coord@399';var site=center?'':'&SITE_COORD=\''+lon+','+lat+','+alt+'\'';var url="https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND='"+command+"'&EPHEM_TYPE='OBSERVER'&CENTER='"+c+"'"+site+"&START_TIME='"+startUTC+"'&STOP_TIME='"+stopUTC+"'&STEP_SIZE='"+step+"'&QUANTITIES='"+quantities+"'&CSV_FORMAT='YES'&CAL_FORMAT='CAL'&ANG_FORMAT='DEG'&EXTRA_PREC='YES'";var res=await fetch(url);if(!res.ok)throw new Error('لم ترد ناسا - الرمز '+res.status);var j=await res.json();var txt=j.result||'';if(j.signature&&j.signature.error)throw new Error(j.signature.error);return {url:url,txt:txt,rows:parseBlock(txt)};}
+function setLoading(t){var el=document.getElementById('loading');el.style.display='block';el.textContent=t;}
+async function getConjGeocentric(sunset){
+  var startUTC=fmtUTC(new Date(sunset.getTime()-72*3600*1000));var endUTC=fmtUTC(sunset);
+  var coarse=await fetchHorizons(0,0,0,'301',startUTC,endUTC,'30m','24','500@399');
+  var minRow=null,minVal=1e9;coarse.rows.forEach(function(r){if(r.nums.length>0&&r.nums[0]<minVal){minVal=r.nums[0];minRow=r;}});
+  if(!minRow||!minRow.dt)throw new Error('لم يتم العثور على الاقتران');
+  var fineStart=fmtUTC(new Date(minRow.dt.getTime()-60*60000));var fineEnd=fmtUTC(new Date(minRow.dt.getTime()+60*60000));
+  var fine=await fetchHorizons(0,0,0,'301',fineStart,fineEnd,'1m','24','500@399');
+  var min2=1e9,minRow2=null;fine.rows.forEach(function(r){if(r.nums.length>0&&r.nums[0]<min2){min2=r.nums[0];minRow2=r;}});
+  if(!minRow2)throw new Error('لم يتم العثور على الاقتران الدقيق');
+  return minRow2.dt;
 }
-function applyScorpioFilter(){
-  const cards=[...document.querySelectorAll('#renderMoon .moon-card')];
-  let count=0;
-  cards.forEach(c=>{
-    const isS=isScorpioCard(c);
-    if(isS){c.classList.add('is-scorpio');count++;}
-    else{c.classList.remove('is-scorpio');}
-    if(scorpioOnly&&!isS){c.classList.add('hidden');}
-    else{c.classList.remove('hidden');}
-  });
-  document.getElementById('scorpioCount').textContent=String(count);
+async function getOneCity(lon,lat,alt,localMid,label,conj){
+  var startDay=new Date(localMid.getTime());var endDay=new Date(localMid.getTime()+24*3600*1000);
+  var startUTC=fmtUTC(startDay);var endUTC=fmtUTC(new Date(endDay.getTime()+2*3600*1000));
+  setLoading('جارٍ جلب غروب الشمس - '+label+'...');
+  var sunDay=await fetchHorizons(lon,lat,alt,'10',startUTC,endUTC,'10m','4');
+  if(sunDay.rows.length===0)throw new Error('لم ترجع ناسا جدول الشمس - '+label);
+  var sunset=null;
+  for(var i=0;i<sunDay.rows.length-1;i++){var el1=sunDay.rows[i].nums[1],el2=sunDay.rows[i+1].nums[1];if(el1===undefined||el2===undefined)continue;if(el1>0&&el2<=0){var t1=sunDay.rows[i].dt,t2=sunDay.rows[i+1].dt;var frac=el1/(el1-el2);sunset=new Date(t1.getTime()+frac*(t2.getTime()-t1.getTime()));}}
+  if(!sunset)throw new Error('لم يتم العثور على غروب الشمس - '+label);
+  setLoading('جارٍ جلب القمر عند الغروب - '+label+'...');
+  var ssUTC=fmtUTC(sunset);var ssUTC2=fmtUTC(new Date(sunset.getTime()+2*60000));
+  var moonAt=await fetchHorizons(lon,lat,alt,'301',ssUTC,ssUTC2,'1m','4,10,20,24');
+  if(moonAt.rows.length===0)throw new Error('لم ترجع ناسا جدول القمر - '+label);
+  document.getElementById('raw').textContent=moonAt.txt.slice(0,6000);document.getElementById('link').href=moonAt.url;
+  var mr=moonAt.rows[0].nums;if(mr.length<6)throw new Error('عدد أرقام القمر ناقص - '+label);
+  var moonAZ=mr[0],moonEL=mr[1],moonIll=mr[2],deltaAU=mr[3],sot=mr[5];
+  setLoading('جارٍ جلب الشمس عند الغروب - '+label+'...');
+  var sunAt=await fetchHorizons(lon,lat,alt,'10',ssUTC,ssUTC2,'1m','4');
+  var sunAZ=sunAt.rows.length>0?sunAt.rows[0].nums[0]:null;
+  if(sunAZ===null)throw new Error('لم يتم العثور على موقع الشمس - '+label);
+  setLoading('جارٍ جلب تفاصيل إضافية - '+label+'...');
+  var extra=await fetchHorizons(lon,lat,alt,'301',ssUTC,ssUTC2,'1m','1,9,12,19');
+  var mag=null,diam=null;
+  if(extra.rows.length>0&&extra.rows[0].nums.length>=5){mag=extra.rows[0].nums[2];diam=extra.rows[0].nums[3];}
+  setLoading('جارٍ جلب غروب القمر - '+label+'...');
+  var moonEndUTC=fmtUTC(new Date(sunset.getTime()+12*3600*1000));
+  var moonDay=await fetchHorizons(lon,lat,alt,'301',startUTC,moonEndUTC,'5m','4');
+  var moonset=null;
+  for(var j=0;j<moonDay.rows.length-1;j++){var me1=moonDay.rows[j].nums[1],me2=moonDay.rows[j+1].nums[1];if(me1===undefined||me2===undefined)continue;var tt1=moonDay.rows[j].dt,tt2=moonDay.rows[j+1].dt;if(me1>0&&me2<=0&&tt1>sunset){var fr=me1/(me1-me2);moonset=new Date(tt1.getTime()+fr*(tt2.getTime()-tt1.getTime()));break;}}
+  var azDiff=Math.abs(sunAZ-moonAZ);
+  var stayMin=moonset?Math.round((moonset.getTime()-sunset.getTime())/60000):null;
+  var ageMs=sunset.getTime()-conj.getTime();var ageH=Math.floor(ageMs/3600000);var ageM=Math.round((ageMs%3600000)/60000);
+  return {sunset:sunset,moonset:moonset,moonAZ:moonAZ,moonEL:moonEL,moonIll:moonIll,deltaAU:deltaAU,sot:sot,sunAZ:sunAZ,azDiff:azDiff,stayMin:stayMin,ageH:ageH,ageM:ageM,ageMin:ageMs/60000,mag:mag,diam:diam,rangeKm:deltaAU*149597870.7};
 }
-async function runMoon(){
-  const b=document.getElementById('btnFetch'); b.disabled=true; b.textContent='جارٍ الجلب من الخادم…';
+async function compareCities(){
+  document.getElementById('err').style.display='none';document.getElementById('results').style.display='none';document.getElementById('ok').style.display='none';document.getElementById('btn').disabled=true;document.getElementById('raw').textContent='جارٍ الجلب...';
   try{
-    const ok1=await step1(); if(!ok1){return;}
-    setBadge('st2','2 — جارٍ…','run');
-    const range=buildRange();
-    if(!range){setBadge('st2','2 — فشل: سنة أو شهر غير صالح','fail');return;}
-    const start=range.start; const end=range.end;
-    const dst=(state.dst!==undefined&&state.dst!==null)?state.dst:(document.getElementById('dstSel').value==='true');
-    const borjFilter=document.getElementById('borjFilter').value.trim() || 'all'; // فارغ = all كما في الموقع: <option value="all">جميع البروج الفلكية</option>
-    const showShamsi=false; // النسخة العربية: currentCulture !== 'fa' → showShamsi = false كما في moonInborooj
-    const showQamari=document.getElementById('showQamari').checked;
-    const showGregorian=document.getElementById('showGregorian').checked;
-    const solarMonthDisplay=document.getElementById('solarMonthDisplay').checked;
-    const lunarVal=document.getElementById('lunarMonthDisplay').value.trim();
-    const hijriVal=document.getElementById('hijriAdjustment').value.trim();
-    const payload={
-      syear:start.substr(0,4),smonth:start.substr(5,2),sday:start.substr(8,2),
-      eyear:end.substr(0,4),emonth:end.substr(5,2),eday:end.substr(8,2),
-      hour:state.hour,minute:state.minute,second:state.second,
-      dst:dst,tc:state.tc,
-      borjFilter:borjFilter,
-      showShamsi:showShamsi,showQamari:showQamari,showGregorian:showGregorian,
-      solarMonthDisplay:solarMonthDisplay,
-      lunarMonthDisplay:lunarVal||'0',
-      hijriAdjustment:hijriVal||'0'
-    };
-    setText('bridgeMeta','النمط: '+(currentMode==='month'?'شهر':'سنة')+' | المدى: '+start+' إلى '+end+' | جلبة وحدة واحدة إلى MoonInBorjs.');
-    const r=await postWeb(URL_MOON,payload);
-    setText('debugMoon','POST '+URL_MOON+'\n'+JSON.stringify(payload,null,2)+'\n\nHTTP '+r.status+'\n'+(r.text||'').slice(0,12000));
-    if(!r.ok){setBadge('st2','2 — فشل: HTTP '+r.status,'fail');return;}
-    const d=r.json&&r.json.d;
-    if(d===undefined||d===null){setBadge('st2','2 — فشل: لا يوجد result.d','fail');return;}
-    const rawCount=(d.match(/moon-card/g)||[]).length;
-    setHTML('renderMoon',d);
-    scorpioOnly=false; applyScorpioFilter();
-    const cards=document.querySelectorAll('#renderMoon .moon-card').length;
-    setBadge('st2','2 — نجاح من الخادم: جلبة وحدة (الخام: '+rawCount+' نتيجة، المعروض: '+cards+')','ok');
-    setText('bridgeMeta','الرد الخام: '+d.length+' حرف، '+rawCount+' نتيجة. المعروض: '+cards+' نتيجة من جلبة وحدة، بلا حساب محلي. المدى: '+start+' إلى '+end+'.');
-  }catch(e){setBadge('st2','2 — فشل: تعذّر الاتصال','fail');setText('debugMoon','خطأ: '+e.message);}
-  finally{b.disabled=false;b.textContent='جلب الأبراج — جلبة وحدة';}
+    var dateVal=document.getElementById('date').value;if(!dateVal)throw new Error('اختر التاريخ');
+    var localMid=new Date(dateVal+'T00:00:00');
+    var lonR=parseFloat(document.getElementById('lonR').value),latR=parseFloat(document.getElementById('latR').value),altR=document.getElementById('altR').value||'0';
+    var lonS=parseFloat(document.getElementById('lonS').value),latS=parseFloat(document.getElementById('latS').value),altS=document.getElementById('altS').value||'0';
+    setLoading('جارٍ جلب الاقتران المركزي - لحظة واحدة لكل الأرض...');
+    var approxSunset=new Date(localMid.getTime()+18*3600*1000);
+    var conj=await getConjGeocentric(approxSunset);
+    var dR=await getOneCity(lonR,latR,altR,localMid,'مدينة الرؤية',conj);
+    var dS=await getOneCity(lonS,latS,altS,localMid,'مدينة السكن',conj);
+    document.getElementById('v_conjAll').textContent=conj.toLocaleDateString('ar',{weekday:'long'})+' '+fmtCityTime(conj,0)+' بتوقيت غرينتش';
+    document.getElementById('v_conjUTC').textContent='UTC: '+fmtUTC(conj)+' | بتوقيت الرؤية: '+fmtCityTime(conj,lonR)+' | بتوقيت السكن: '+fmtCityTime(conj,lonS);
+    document.getElementById('t_latR').textContent=latR+'°';document.getElementById('t_latS').textContent=latS+'°';document.getElementById('t_latD').textContent=Math.abs(latR-latS).toFixed(4)+'° ('+degMin(Math.abs(latR-latS))+')';
+    document.getElementById('t_lonR').textContent=lonR+'°';document.getElementById('t_lonS').textContent=lonS+'°';document.getElementById('t_lonD').textContent=Math.abs(lonR-lonS).toFixed(4)+'° ('+degMin(Math.abs(lonR-lonS))+')';
+    document.getElementById('t_sunsetR').textContent=fmtCityTime(dR.sunset,lonR);document.getElementById('t_sunsetRutc').textContent='UTC: '+fmtUTC(dR.sunset);
+    document.getElementById('t_sunsetS').textContent=fmtCityTime(dS.sunset,lonS);document.getElementById('t_sunsetSutc').textContent='UTC: '+fmtUTC(dS.sunset);
+    document.getElementById('t_sunsetD').textContent=Math.round((dR.sunset.getTime()-dS.sunset.getTime())/60000)+' دقيقة';
+    document.getElementById('t_elR').textContent=degMin(dR.moonEL)+' ('+dR.moonEL.toFixed(2)+'°)';document.getElementById('t_elS').textContent=degMin(dS.moonEL)+' ('+dS.moonEL.toFixed(2)+'°)';document.getElementById('t_elD').textContent=(dR.moonEL-dS.moonEL).toFixed(2)+'°';
+    document.getElementById('t_azR').textContent=degMin(dR.moonAZ)+' ('+dR.moonAZ.toFixed(2)+'°)';document.getElementById('t_azS').textContent=degMin(dS.moonAZ)+' ('+dS.moonAZ.toFixed(2)+'°)';document.getElementById('t_azD').textContent=(dR.moonAZ-dS.moonAZ).toFixed(2)+'°';
+    document.getElementById('t_illR').textContent=dR.moonIll.toFixed(2)+' %';document.getElementById('t_illS').textContent=dS.moonIll.toFixed(2)+' %';
+    document.getElementById('t_moonsetR').textContent=dR.moonset?fmtCityTime(dR.moonset,lonR):'لم يتم العثور على غروب';document.getElementById('t_moonsetRutc').textContent=dR.moonset?'UTC: '+fmtUTC(dR.moonset):'';
+    document.getElementById('t_moonsetS').textContent=dS.moonset?fmtCityTime(dS.moonset,lonS):'لم يتم العثور على غروب';document.getElementById('t_moonsetSutc').textContent=dS.moonset?'UTC: '+fmtUTC(dS.moonset):'';
+    document.getElementById('t_moonsetD').textContent=(dR.moonset&&dS.moonset?Math.round((dR.moonset.getTime()-dS.moonset.getTime())/60000)+' دقيقة':'—');
+    document.getElementById('t_ageR').textContent=dR.ageH+' ساعة و '+dR.ageM+' دقيقة';document.getElementById('t_ageS').textContent=dS.ageH+' ساعة و '+dS.ageM+' دقيقة';document.getElementById('t_ageD').textContent=Math.round(dR.ageMin-dS.ageMin)+' دقيقة';
+    document.getElementById('t_sunazR').textContent=degMin(dR.sunAZ)+' ('+dR.sunAZ.toFixed(2)+'°)';document.getElementById('t_sunazS').textContent=degMin(dS.sunAZ)+' ('+dS.sunAZ.toFixed(2)+'°)';document.getElementById('t_sunazD').textContent=(dR.sunAZ-dS.sunAZ).toFixed(2)+'°';
+    document.getElementById('t_azdifR').textContent=degMin(dR.azDiff)+' ('+dR.azDiff.toFixed(2)+'°)';document.getElementById('t_azdifS').textContent=degMin(dS.azDiff)+' ('+dS.azDiff.toFixed(2)+'°)';document.getElementById('t_azdifD').textContent=(dR.azDiff-dS.azDiff).toFixed(2)+'°';
+    document.getElementById('t_elongR').textContent=degMin(dR.sot)+' ('+dR.sot.toFixed(2)+'°)';document.getElementById('t_elongS').textContent=degMin(dS.sot)+' ('+dS.sot.toFixed(2)+'°)';document.getElementById('t_elongD').textContent=(dR.sot-dS.sot).toFixed(2)+'°';
+    document.getElementById('t_stayR').textContent=dR.stayMin!==null?dR.stayMin+' دقيقة':'—';document.getElementById('t_stayS').textContent=dS.stayMin!==null?dS.stayMin+' دقيقة':'—';document.getElementById('t_stayD').textContent=(dR.stayMin!==null&&dS.stayMin!==null?(dR.stayMin-dS.stayMin)+' دقيقة':'—');
+    document.getElementById('t_rangeR').textContent=dR.rangeKm.toLocaleString('en-US',{maximumFractionDigits:0})+' كلم';document.getElementById('t_rangeS').textContent=dS.rangeKm.toLocaleString('en-US',{maximumFractionDigits:0})+' كلم';
+    document.getElementById('t_diamR').textContent=dR.diam!==null?dR.diam.toFixed(4)+'°':'-';document.getElementById('t_diamS').textContent=dS.diam!==null?dS.diam.toFixed(4)+'°':'-';
+    document.getElementById('t_magR').textContent=dR.mag!==null?dR.mag.toFixed(2):'-';document.getElementById('t_magS').textContent=dS.mag!==null?dS.mag.toFixed(2):'-';
+    document.getElementById('meta').textContent='تاريخ المقارنة: '+dateVal+' | الرؤية: '+lonR+', '+latR+' | السكن: '+lonS+', '+latS;
+    document.getElementById('results').style.display='block';
+    var ok=document.getElementById('ok');ok.style.display='block';ok.textContent='تم - بيانات المدينتين من ناسا DE441';
+  }catch(err){var e=document.getElementById('err');e.style.display='block';e.textContent='فشلت - '+(err.message||'فشل الاتصال');}
+  finally{document.getElementById('loading').style.display='none';document.getElementById('btn').disabled=false;}
 }
-document.getElementById('btnFetch').addEventListener('click',runMoon);
-document.getElementById('btnClear').addEventListener('click',()=>{
-  state={tc:null,zoneName:null,formatted:null,year:null,month:null,day:null,hour:null,minute:null,second:null,gmtOffset:null,dst:null,lat:32,lng:44.33};
-  scorpioOnly=false; applyScorpioFilter();
-  setBadge('st1','1 — المنطقة الزمنية: بانتظار','wait'); setBadge('st2','2 — الأبراج: بانتظار','wait');
-  setText('bridgeMeta','لم يتم التشغيل بعد.'); setText('locMeta','المدينة: غير محددة.');
-  setHTML('renderMoon','لم يتم الجلب بعد.'); setText('debugMoon','—'); document.getElementById('scorpioCount').textContent='0';
-});
-document.getElementById('btnScorpio').addEventListener('click',()=>{scorpioOnly=true;applyScorpioFilter();});
-document.getElementById('btnShowAll').addEventListener('click',()=>{scorpioOnly=false;applyScorpioFilter();});
-function buildExportHtml(){
-  const cards=[...document.querySelectorAll('#renderMoon .moon-card')];
-  if(!cards.length) return '';
-  const rows=cards.map(card=>{
-    const day=card.querySelector('.day-name')?card.querySelector('.day-name').textContent.trim():'';
-    const date=card.querySelector('.date-text')?card.querySelector('.date-text').textContent.trim():'';
-    const borj=card.querySelector('.borj-text')?card.querySelector('.borj-text').textContent.trim():'';
-    const txt=(!day&&!date&&!borj)?card.textContent.trim().slice(0,200):'';
-    const isS=isScorpioCard(card)?'نعم':'لا';
-    return '<tr><td>'+day+'</td><td>'+(date||txt)+'</td><td>'+borj+'</td><td>'+isS+'</td></tr>';
-  }).join('');
-  return '<html><head><meta charset="utf-8"></head><body><table border="1"><thead><tr><th>اليوم</th><th>التاريخ</th><th>البرج</th><th>عقرب؟</th></tr></thead><tbody>'+rows+'</tbody></table></body></html>';
-}
-document.getElementById('btnWord').addEventListener('click',()=>{
-  const html=buildExportHtml(); if(!html){alert('لا يوجد جدول للتصدير.');return;}
-  const blob=new Blob(['\ufeff',html],{type:'application/msword'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='Moon-in-Zodiac.doc'; a.click();
-});
-document.getElementById('btnPrint').addEventListener('click',()=>{window.print();});
-document.getElementById('btnPdf').addEventListener('click',async()=>{
-  const html=buildExportHtml(); if(!html){alert('لا يوجد جدول للتصدير.');return;}
-  try{
-    const fd=new FormData(); fd.append('data',html); fd.append('PageType','Portrait'); fd.append('fileName','Moon-in-Zodiac');
-    const res=await fetch(URL_PDF,{method:'POST',body:fd});
-    if(!res.ok){alert('تعذّر تصدير PDF.');return;}
-    const blob=await res.blob(); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='Moon-in-Zodiac.pdf'; a.click();
-  }catch(e){alert('تعذّر تصدير PDF: '+e.message);}
-});
-async function doSearch(){
-  const q=document.getElementById('inpCityName').value.trim();
-  if(!q||q.length<2){return;}
-  document.getElementById('cityLoader').style.display='block';
-  try{
-    const res=await fetch(URL_SEARCH,{method:'POST',headers:{'Content-Type':'application/json; charset=utf-8'},body:JSON.stringify({cityName:q})});
-    const text=await res.text(); const j=JSON.parse(text);
-    document.getElementById('cityLoader').style.display='none';
-    const list=document.getElementById('searchList'); list.innerHTML='';
-    if(j.d&&j.d.length>0){
-      list.innerHTML=j.d;
-      list.querySelectorAll('.flag').forEach(el=>{
-        el.addEventListener('click',()=>{
-          const lat=el.getAttribute('data-lat')||el.dataset.lat;
-          const lon=el.getAttribute('data-lon')||el.dataset.lon;
-          const name=(el.querySelector('span')?el.querySelector('span').textContent.trim():el.textContent.trim());
-          if(lat&&lon){
-            document.getElementById('latInput').value=parseFloat(lat).toFixed(4);
-            document.getElementById('lngInput').value=parseFloat(lon).toFixed(4);
-            document.getElementById('inpCityName').value=name;
-            document.getElementById('searchList').innerHTML='';
-            setText('locMeta','المدينة: '+name+' | lat='+lat+' | lng='+lon);
-            runMoon();
-          }
-        });
-      });
-    } else {
-      list.innerHTML='<li>لا توجد نتائج.</li>';
-    }
-  }catch(e){document.getElementById('cityLoader').style.display='none';}
-}
-document.getElementById('btnSearchCity').addEventListener('click',doSearch);
-document.addEventListener('click',function(e){if(!e.target.closest('.search-results')&&!e.target.closest('#inpCityName')&&!e.target.closest('#btnSearchCity')){document.getElementById('searchList').innerHTML='';}});
-refreshRangeMeta();
-
-// ---- إضافة الصايغ + مقارنة — بدون تعديل جسر النجومي الأصلي ----
-const SAYEGH_API='https://api.sayeghcalendar.com';
-const sayegh_HIJRI_MONTHS=['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
-const sayegh_BORJ_NAMES=['الحمل','الثور','الجوزاء','السرطان','الأسد','العذراء','الميزان','العقرب','القوس','الجدي','الدلو','الحوت'];
-let sayeghRows=[];
-let sayeghMap={};
-function sayegh_toLatin(s){
-  const m={'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9','۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9'};
-  return String(s==null?'':s).replace(/[٠-٩۰-۹]/g,function(d){return m[d]||d;});
-}
-function sayegh_normAr(s){return String(s||'').replace(/[\u064B-\u065F\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim();}
-function sayegh_hijriMonthNumber(name){const n=sayegh_normAr(name); for(let i=0;i<sayegh_HIJRI_MONTHS.length;i++){if(sayegh_normAr(sayegh_HIJRI_MONTHS[i])===n) return i+1;} return null;}
-function sayegh_extractGregorian(s){
-  try{
-    const txt=sayegh_toLatin(String(s||''));
-    const all=txt.match(/(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/g)||[];
-    for(let i=0;i<all.length;i++){const mm=all[i].match(/(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/); if(mm&&+mm[1]>=1900&&+mm[1]<=2100) return mm[1]+'/'+pad2(mm[2])+'/'+pad2(mm[3]);}
-    const m2=txt.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
-    if(m2&&+m2[3]>=1900&&+m2[3]<=2100) return m2[3]+'/'+pad2(m2[2])+'/'+pad2(m2[1]);
-  }catch(e){}
-  return '';
-}
-function sayegh_parseHijriSplit(text, fallbackMonthAr, fallbackYear){
-  try{
-    const t=sayegh_toLatin(String(text||'').replace(/\s+/g,' ').trim());
-    if(!t) return null;
-    let m1=t.match(/(14\d\d)[\/\-\s]+(\d{1,2})[\/\-\s]+(\d{1,2})/);
-    if(m1){const y1=parseInt(m1[1],10), mo1=parseInt(m1[2],10), d1=parseInt(m1[3],10); if(mo1>=1&&mo1<=12) return {day:d1, month_number:mo1, month_name:sayegh_HIJRI_MONTHS[mo1-1], year:y1, full:d1+' '+sayegh_HIJRI_MONTHS[mo1-1]+' '+y1};}
-    let m2=t.match(/(\d{1,2})[\/\-\s]+(\d{1,2})[\/\-\s]+(14\d\d)/);
-    if(m2){const d2=parseInt(m2[1],10), mo2=parseInt(m2[2],10), y2=parseInt(m2[3],10); if(mo2>=1&&mo2<=12) return {day:d2, month_number:mo2, month_name:sayegh_HIJRI_MONTHS[mo2-1], year:y2, full:d2+' '+sayegh_HIJRI_MONTHS[mo2-1]+' '+y2};}
-    const monthPat=sayegh_HIJRI_MONTHS.join('|');
-    let m3=t.match(new RegExp('(\\d{1,2})\\s+('+monthPat+')\\s+(14\\d\\d)'));
-    if(m3){const d3=parseInt(m3[1],10), mn3=sayegh_hijriMonthNumber(m3[2]), y3=parseInt(m3[3],10); if(mn3) return {day:d3, month_number:mn3, month_name:sayegh_HIJRI_MONTHS[mn3-1], year:y3, full:d3+' '+sayegh_HIJRI_MONTHS[mn3-1]+' '+y3};}
-    let m4=t.match(new RegExp('(\\d{1,2})\\s+('+monthPat+')'));
-    if(m4){const d4=parseInt(m4[1],10), mn4=sayegh_hijriMonthNumber(m4[2]); let y4=null; if(fallbackYear){const ym=String(fallbackYear).match(/14\d\d/); if(ym) y4=parseInt(ym[0],10);} if(mn4) return {day:d4, month_number:mn4, month_name:sayegh_HIJRI_MONTHS[mn4-1], year:y4, full: y4 ? (d4+' '+sayegh_HIJRI_MONTHS[mn4-1]+' '+y4) : (d4+' '+sayegh_HIJRI_MONTHS[mn4-1])};}
-    if(fallbackMonthAr&&fallbackYear){const dayNum=parseInt((t.match(/\d+/)||[''])[0],10); const mn6=sayegh_hijriMonthNumber(fallbackMonthAr); const ym6=String(fallbackYear).match(/14\d\d/); const y6=ym6?parseInt(ym6[0],10):null; if(!isNaN(dayNum)&&mn6&&y6) return {day:dayNum, month_number:mn6, month_name:sayegh_HIJRI_MONTHS[mn6-1], year:y6, full:dayNum+' '+sayegh_HIJRI_MONTHS[mn6-1]+' '+y6};}
-  }catch(e){}
-  return null;
-}
-function sayegh_borjNameOnly(s){
-  try{
-    const txt=String(s||'').replace(/\s+/g,' ').trim();
-    if(!txt) return '';
-    const m=txt.match(/برج\s+(الحمل|الثور|الجوزاء|السرطان|الأسد|العذراء|الميزان|العقرب|القوس|الجدي|الدلو|الحوت)/);
-    if(m) return m[1];
-    const m2=txt.match(/القمر\s+في\s+(الحمل|الثور|الجوزاء|السرطان|الأسد|العذراء|الميزان|العقرب|القوس|الجدي|الدلو|الحوت)/);
-    if(m2) return m2[1];
-    for(let i=0;i<sayegh_BORJ_NAMES.length;i++){if(txt.indexOf(sayegh_BORJ_NAMES[i])!==-1) return sayegh_BORJ_NAMES[i];}
-  }catch(e){}
-  return '';
-}
-async function sayegh_fetchJson(url){
-  try{
-    if(window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.CapacitorHttp){
-      const r=await window.Capacitor.Plugins.CapacitorHttp.get({url:url, headers:{Accept:'application/json'}, responseType:'json'});
-      if(r&&r.status>=200&&r.status<300&&r.data!=null) return (typeof r.data==='string')?JSON.parse(r.data):r.data;
-      return null;
-    }
-  }catch(e){}
-  try{
-    const res=await fetch(url,{headers:{Accept:'application/json'}, cache:'no-store'});
-    if(!res||!res.ok) return null;
-    return await res.json();
-  }catch(e){return null;}
-}
-function sayegh_buildHijriYearMap(calJson, gregYear){
-  const map={}; const seen=new Set();
-  function walk(node, parentMonth, depth){
-    if(!node||typeof node!=='object'||depth>8||seen.has(node)) return;
-    seen.add(node);
-    if(Array.isArray(node)){node.forEach(x=>walk(x, parentMonth, depth+1)); return;}
-    const myMonth=(node.month!=null?parseInt(node.month,10):parentMonth);
-    if(node.day!=null&&myMonth!=null){
-      let yCand=null;
-      const cands=[node.hijriYear, node.hijriYearAr, node.hijriYearEn, node.hijriDate, node.year];
-      for(let i=0;i<cands.length;i++){if(cands[i]==null) continue; const m=String(cands[i]).match(/14\d\d/); if(m){yCand=parseInt(m[0],10); break;}}
-      if(yCand){const gd=gregYear+'/'+pad2(myMonth)+'/'+pad2(parseInt(node.day,10)); map[gd]=yCand;}
-    }
-    Object.keys(node).forEach(k=>walk(node[k], myMonth, depth+1));
-  }
-  walk(calJson, null, 0);
-  return map;
-}
-async function sayegh_fetch(){
-  const code=sayegh_toLatin(document.getElementById('sayeghCode').value.trim());
-  const name=document.getElementById('sayeghName').value.trim();
-  const year=parseInt(document.getElementById('yearInput').value.trim(),10);
-  const range=buildRange();
-  if(!code||!/^\d+$/.test(code)){setText('sayeghMeta','أدخل رمز مدينة الصايغ رقما صحيحا.'); return;}
-  if(!range){setText('sayeghMeta','المدى غير صالح: سنة أو شهر غير صالح.'); return;}
-  if(!year||year<1900||year>2100){setText('sayeghMeta','أدخل السنة الميلادية بين 1900 و 2100.'); return;}
-  const btn=document.getElementById('btnSayegh'); btn.disabled=true; btn.textContent='جارٍ الجلب من الصايغ…';
-  setText('sayeghMeta','جارٍ جلب الصايغ لنفس المدى: '+range.start+' إلى '+range.end+'…');
-  try{
-    const cityUrl=SAYEGH_API+'/city/'+code;
-    const calUrl=SAYEGH_API+'/hijri-calendar/'+year;
-    setText('debugSayegh','GET '+cityUrl+'\nGET '+calUrl);
-    const city=await sayegh_fetchJson(cityUrl);
-    if(!city||!city.months||!city.months.length){setText('sayeghMeta','فشل جلب الصايغ: الخادم لم يرجع مدينة. لم يحفظ شيء.'); return;}
-    const cal=await sayegh_fetchJson(calUrl);
-    const yearMap=cal?sayegh_buildHijriYearMap(cal, year):{};
-    const zodJson=await sayegh_fetchJson(SAYEGH_API+'/moon/zod');
-    const zodMap={};
-    try{
-      var zodRaw=(zodJson && zodJson.data!=null)?zodJson.data:zodJson;
-      if(zodRaw && typeof zodRaw==='object' && !Array.isArray(zodRaw)){
-        Object.keys(zodRaw).forEach(function(dk){
-          var ent=zodRaw[dk];
-          var txt=(typeof ent==='string')?ent:((ent && typeof ent['3']==='string')?ent['3']:null);
-          if(!txt) return;
-          var b=null;
-          for(var zi=0;zi<sayegh_BORJ_NAMES.length;zi++){ if(txt.indexOf(sayegh_BORJ_NAMES[zi])!==-1){ b=sayegh_BORJ_NAMES[zi]; break; } }
-          if(!b) return;
-          var mm=String(dk).match(/^(\d{4})[^\d](\d{1,2})[^\d](\d{1,2})/);
-          if(!mm) return;
-          var zkey=parseInt(mm[1],10)+'/'+pad2(parseInt(mm[2],10))+'/'+pad2(parseInt(mm[3],10));
-          zodMap[zkey]=b;
-        });
-      }
-    }catch(e){}
-    const rows=[]; let skipped=0;
-    city.months.forEach(mo=>{
-      const gm=parseInt(mo.month,10);
-      if(!mo.days||!gm) return;
-      mo.days.forEach(d=>{
-        const gd=parseInt(d.day,10);
-        if(!gd) return;
-        const gregDate=year+'/'+pad2(gm)+'/'+pad2(gd);
-        if(gregDate<range.start||gregDate>range.end) return;
-        const hijriRaw=(d.hijriDate!=null?String(d.hijriDate).trim():'');
-        const hijriMonthAr=(d.hijriMonthAr!=null?String(d.hijriMonthAr).trim():(d.hijriMonth!=null?String(d.hijriMonth).trim():''));
-        const hijriYearRaw=(d.hijriYear!=null?String(d.hijriYear).trim():(d.hijriYearAr!=null?String(d.hijriYearAr).trim():(d.hijriYearEn!=null?String(d.hijriYearEn).trim():'')));
-        let split=sayegh_parseHijriSplit(hijriRaw, hijriMonthAr, hijriYearRaw);
-        if(!split&&hijriRaw) split=sayegh_parseHijriSplit(hijriRaw+' '+hijriMonthAr+' '+hijriYearRaw, hijriMonthAr, hijriYearRaw);
-        if(split&&!split.year&&yearMap[gregDate]){split.year=yearMap[gregDate]; split.full=split.day+' '+split.month_name+' '+split.year;}
-        if(!split){skipped++; return;}
-        rows.push({city_code:code, city_name:name, greg_date:gregDate, greg_year:year, greg_month:gm, greg_day:gd, hijri_day:split.day, hijri_month_number:split.month_number, hijri_month_name:split.month_name, hijri_year:split.year, hijri_full:split.full, borj:(zodMap[gregDate]||null), borj_true:(zodMap[gregDate]||null)});
-      });
-    });
-    if(!rows.length){setText('sayeghMeta','الصايغ رجع مدينة بلا أيام صالحة للمدى. لم يحفظ شيء.'); return;}
-    sayeghRows=rows;
-    sayeghMap={};
-    rows.forEach(r=>{sayeghMap[r.greg_date]=r;});
-    setText('sayeghMeta','تم جلب الصايغ: '+rows.length+' صفا للمدى '+range.start+' إلى '+range.end+'. المتخطى بلا هجري: '+skipped+'. المدينة: '+(name||code)+'. برج moon/zod: '+Object.keys(zodMap).length+' يوم.');
-  }catch(e){setText('sayeghMeta','فشل الصايغ: '+(e&&e.message?e.message:String(e)));}
-  finally{btn.disabled=false; btn.textContent='جلب الصايغ لنفس المدى';}
-}
-function sayegh_parseNojumiCards(){
-  const out=[];
-  const cards=document.querySelectorAll('#renderMoon .moon-card');
-  cards.forEach(card=>{
-    const dateEl=card.querySelector('.date-text');
-    const borjEl=card.querySelector('.borj-text');
-    const dateRaw=dateEl?dateEl.textContent.trim():'';
-    let date=sayegh_extractGregorian(dateRaw);
-    if(!date) date=sayegh_extractGregorian(card.textContent||'');
-    if(!date) return;
-    const borjRaw=borjEl?borjEl.textContent.trim():'';
-    const borj=sayegh_borjNameOnly(borjRaw)||sayegh_borjNameOnly(card.textContent||'');
-    if(!borj) return;
-    const hijri=sayegh_parseHijriSplit(card.textContent||'', '', '');
-    out.push({greg_date:date, borj:borj, hijri:hijri});
-  });
-  out.sort((a,b)=>a.greg_date<b.greg_date?-1:(a.greg_date>b.greg_date?1:0));
-  return out;
-}
-function sayegh_compare(){
-  const nojumiEvents=sayegh_parseNojumiCards();
-  if(!nojumiEvents.length){setText('compareMeta','لا توجد أحداث نجومي بعد. اجلب النجومي أولا.'); setHTML('compareRender','لم يتم العرض بعد.'); return;}
-  if(!sayeghRows.length){setText('compareMeta','لا توجد صفوف صايغ بعد. اجلب الصايغ لنفس المدى أولا.'); setHTML('compareRender','لم يتم العرض بعد.'); return;}
-  let compared=0, matchedBorj=0, matchedHijri=0, hijriCompared=0;
-  const diffs=[];
-  const allRows=[];
-  nojumiEvents.forEach(ev=>{
-    const s=sayeghMap[ev.greg_date];
-    if(!s) return;
-    compared++;
-    const bMatch=(sayegh_normAr(ev.borj)===sayegh_normAr(s.borj)); // صايغ = moon/zod حقل 3 فقط، الشائع لا يقارن
-    if(bMatch) matchedBorj++;
-    let hMatch=null;
-    if(ev.hijri&&ev.hijri.day!=null&&s.hijri_day!=null){
-      hijriCompared++;
-      hMatch=(ev.hijri.day===s.hijri_day&&ev.hijri.month_number===s.hijri_month_number&&ev.hijri.year===s.hijri_year);
-      if(hMatch) matchedHijri++;
-    }
-    allRows.push({ev:ev, s:s, bMatch:bMatch, hMatch:hMatch});
-    if(!bMatch||hMatch===false) diffs.push({ev:ev, s:s, bMatch:bMatch, hMatch:hMatch});
-  });
-  setText('compareMeta','أحداث مقارنة: '+compared+' — برج مطابق: '+matchedBorj+' — هجري مقارن: '+hijriCompared+' مطابق: '+matchedHijri+' — اختلافات: '+diffs.length);
-  let html='';
-  if(!compared){html='<p class="small">لا توجد أحداث مشتركة لنفس المدى.</p>';}
-  else if(!diffs.length){html='<p style="color:#065f46;font-weight:700">لا اختلافات في الأحداث المقارنة.</p>';}
-  else{
-    html='<table style="width:100%;border-collapse:collapse;font-size:13px"><tr><th style="text-align:right">الميلادي</th><th style="text-align:right">هجري الصايغ</th><th style="text-align:right">هجري مع البرج</th><th style="text-align:right">برج الصايغ (منازل القمر)</th><th style="text-align:right">برج النجومي</th></tr>';
-    diffs.forEach(j=>{
-      html+='<tr><td>'+j.ev.greg_date+'</td><td>'+(j.s.hijri_full||'—')+'</td><td>'+(j.ev.hijri?j.ev.hijri.full:'—')+'</td><td>'+(j.s.borj||j.s.borj_true||'—')+'</td><td>'+(j.ev.borj||'—')+'</td></tr>';
-    });
-    html+='</table><p class="small">الاختلافات فقط. المطابق لا يظهر في الجدول.</p>';
-  }
-  // جدول كامل للمراجعة: أول 30 حدثا
-  if(allRows.length){
-    html+='<details style="margin-top:10px"><summary class="small">عرض كل الأحداث المقارنة ('+allRows.length+')</summary><table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:8px"><tr><th style="text-align:right">الميلادي</th><th style="text-align:right">هجري الصايغ</th><th style="text-align:right">هجري النجومي</th><th style="text-align:right">برج الصايغ (منازل القمر)</th><th style="text-align:right">برج النجومي</th><th style="text-align:right">النتيجة</th></tr>';
-    allRows.slice(0,50).forEach(j=>{
-      const ok=(j.bMatch&&(j.hMatch!==false));
-      html+='<tr><td>'+j.ev.greg_date+'</td><td>'+(j.s.hijri_full||'—')+'</td><td>'+(j.ev.hijri?j.ev.hijri.full:'—')+'</td><td>'+(j.s.borj||j.s.borj_true||'—')+'</td><td>'+(j.ev.borj||'—')+'</td><td>'+(ok?'مطابق':'مختلف')+'</td></tr>';
-    });
-    html+='</table></details>';
-  }
-  setHTML('compareRender', html);
-}
-document.getElementById('btnSayegh').addEventListener('click', sayegh_fetch);
-document.getElementById('btnCompare').addEventListener('click', sayegh_compare);
-
 </script>
 </body>
 </html>
